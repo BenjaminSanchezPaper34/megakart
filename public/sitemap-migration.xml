@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Anciennes adresses de megakart.info (redirigées en 301 vers megakart.fr le 21/11/2026).
+     Sert uniquement à faire repasser Google pour qu'il constate les redirections. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.megakart.info/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/a-propos</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/anniversaire</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/nouvelle-page-anniversaire</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/ce-entreprise</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/photos</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/tarifs</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/contact-megakart-karting</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/visiter-la-piste</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/plan-du-site</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/boutique-en-ligne</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://www.megakart.info/mentions-legales</loc><lastmod>2026-11-21</lastmod></url>
+</urlset>

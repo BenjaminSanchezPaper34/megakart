@@ -32,7 +32,8 @@ const nextConfig: NextConfig = {
           destination: `https://megakart.fr${dest}`,
           permanent: true,
         })),
-        { source: "/:path*", has: [{ type: "host" as const, value: host }], destination: "https://megakart.fr/", permanent: true },
+        // Tout le reste vers l'accueil, sauf le sitemap des anciennes adresses (servi tel quel pour que Google les revisite).
+        { source: "/:path((?!sitemap-migration\\.xml$).*)", has: [{ type: "host" as const, value: host }], destination: "https://megakart.fr/", permanent: true },
       ]),
       { source: "/tarifs", destination: "/#flotte", permanent: true },
       // Page Anniversaires fusionnée dans Événements (15/10/2026) : une seule page pour les 3 formules.
