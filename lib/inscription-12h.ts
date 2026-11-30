@@ -33,9 +33,10 @@ export const DOUZE_H = {
   /** Groupe WhatsApp 21/10 (Lucas, Emma) : 10 équipes (8 + 2 inscrites en ligne : RND Racing, Démolition team) ;
    *  22/10 (Emma) : + Les Pet au casque → 11 ; 04/11 (Emma) : formulaire venu de Google validé → 12 ;
    *  20/11 (Benjamin) : équipe d'Hugo Sebbane, inscrite auprès de Lucas → 13 ;
-   *  29/11 (Emma, WhatsApp) : recompte 6 équipes Vortex + 6 MegaKart → 12.
+   *  29/11 (Emma, WhatsApp) : recompte 6 équipes Vortex + 6 MegaKart → 12 ;
+   *  30/11 (Emma) : nouvelle équipe confirmée → 13.
    *  À mettre à jour au fil des inscriptions. */
-  placesPrises: 12,
+  placesPrises: 13,
   /** Repas accompagnant (matin, midi, soir), environ 40 € ; boissons en libre-service. */
   repasAccompagnant: 40 as number | null,
   karts: "Sodi RT10 390cc",
