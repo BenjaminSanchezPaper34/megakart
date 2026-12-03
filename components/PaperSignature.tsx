@@ -115,7 +115,7 @@ export default function PaperSignature() {
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
         className="group relative z-20 inline-flex items-baseline gap-2"
-        aria-label="Site réalisé par Paper34 — studio design & web"
+        aria-label="Site réalisé par Paper34, studio design & web"
       >
         <span className="whitespace-nowrap transition-colors group-hover:text-chalk">
           Réalisé par
