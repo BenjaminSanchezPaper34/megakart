@@ -325,6 +325,8 @@ export const AGENDA: AgendaItem[] = [
     op: "100-tours",
     label: "Les 100 Tours",
     status: "confirme",
+    places: 5, // Benjamin, 03/12 : plus que 5 places
+    badge: "plus que 5 places",
     heure: "10:15", // équipe, 20/11 : le matin, rendez-vous 10h, départ 10h15
     // Affiche datée livrée par Benjamin le 18/11.
     affiche: { src: "/images/popup/100-tours-2026-12-06.jpg", width: 1500, height: 2000 },
