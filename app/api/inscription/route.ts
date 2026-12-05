@@ -265,7 +265,7 @@ async function envoyerDouzeH(resend: Resend, raw: unknown) {
       <p style="margin:0 0 18px;color:#555;line-height:1.55">Votre équipe <strong>${esc(d.team)}</strong> est pré-inscrite aux 12 Heures du <strong>${esc(dateLabel)}</strong>, organisées avec l'écurie Vortex. ${delai}</p>
       ${encartAcompte(d.team)}
       ${recapDouzeH(d, dateLabel)}
-      ${encart(`<strong style="color:#111">Et ensuite</strong> : accueil des équipes à ${DOUZE_H.accueil}, essais et qualifications à ${DOUZE_H.essais}, départ à ${DOUZE_H.depart}. Repas des pilotes compris. Casque et combinaison disponibles sur place si besoin. Les noms des pilotes peuvent être complétés jusqu'au jour J.`)}`),
+      ${encart(`<strong style="color:#111">Et ensuite</strong> : accueil des équipes à ${DOUZE_H.accueil}, essais et qualifications à ${DOUZE_H.essais}, départ à ${DOUZE_H.depart}. Repas du midi et du soir offerts aux pilotes. Une fiche équipage vous sera demandée : nombre de pilotes et d'accompagnants, pour préparer les bracelets et la restauration. Casque et combinaison disponibles sur place si besoin. Les noms des pilotes peuvent être complétés jusqu'au jour J.`)}`),
   });
   if (veutInfos(raw)) await ajouterContact(d.captain.email, d.captain.name, "12-heures");
   return { status: 200, body: { ok: true } };

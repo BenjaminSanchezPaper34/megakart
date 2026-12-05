@@ -109,7 +109,7 @@ export default function InscriptionDouzeHeures({ dateLabel }: { dateLabel: strin
         <p className="mt-4 text-base leading-relaxed text-chalk-60">
           Un récapitulatif part à l&rsquo;instant sur <strong className="text-chalk">{captain.email}</strong>. Le circuit
           revient vers vous sous 48 heures pour confirmer votre place aux 12 Heures du {dateLabel}. Pour bloquer la place,
-          un acompte de {DOUZE_H.acompte} € par virement : le RIB est dans l&rsquo;e-mail. Une question d&rsquo;ici là ? Le {SITE.phone} répond aux heures d&rsquo;ouverture.
+          un acompte de {DOUZE_H.acompte} € par virement : le RIB est dans l&rsquo;e-mail. Une fiche équipage vous sera demandée : nombre de pilotes et d&rsquo;accompagnants, pour préparer les bracelets et la restauration. Une question d&rsquo;ici là ? Le {SITE.phone} répond aux heures d&rsquo;ouverture.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
           <Link href="/agenda" className="btn btn-ghost">
@@ -284,8 +284,8 @@ export default function InscriptionDouzeHeures({ dateLabel }: { dateLabel: strin
         label="Accompagnants qui mangeront sur place"
         hint={
           DOUZE_H.repasAccompagnant
-            ? `Repas accompagnant : environ ${DOUZE_H.repasAccompagnant}€ par personne (matin, midi et soir). Le repas des pilotes est compris ; boissons en libre-service.`
-            : "Le repas des pilotes est compris ; celui des accompagnants est en supplément, tarif communiqué à la confirmation."
+            ? `Accompagnants : ${DOUZE_H.repasAccompagnant} € par personne (repas du midi et du soir, accès à l'espace chauffé). Repas du midi et du soir offerts aux pilotes.`
+            : "Repas du midi et du soir offerts aux pilotes ; celui des accompagnants est en supplément, tarif communiqué à la confirmation."
         }
       >
         <input

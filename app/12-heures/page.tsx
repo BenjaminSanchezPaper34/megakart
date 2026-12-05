@@ -105,8 +105,9 @@ const FORMAT = [
 const ACCUEIL = [
   { emoji: "🔥", text: "Un grand hangar chauffé, un espace réservé à chaque équipe" },
   { emoji: "📺", text: "Écran de suivi de course et restauration sur place" },
-  { emoji: "🍽️", text: "Pilotes nourris toute la journée : petit-déjeuner, déjeuner, goûter et dîner" },
-  { emoji: "🥤", text: "Boissons en libre-service pour tous" },
+  { emoji: "🍽️", text: "Repas du midi et du soir offerts aux pilotes" },
+  { emoji: "🥤", text: "Boissons à volonté pour les pilotes et les accompagnants inscrits" },
+  { emoji: "🎟️", text: "Accès à l'espace chauffé sur bracelet : pilotes et accompagnants inscrits" },
   { emoji: "⛑️", text: "Équipement non fourni : casque et combinaison disponibles sur place" },
   { emoji: "🏆", text: "Pour l'équipe gagnante : une énorme coupe et un baptême en voiture Vortex, et d'autres lots à gagner" },
 ];
@@ -178,7 +179,7 @@ export default function DouzeHeuresPage() {
                 line1="Au chaud"
                 line2="entre deux relais."
                 accent="flag"
-                subtitle={`Pilotes et accompagnants se retrouvent dans un grand hangar chauffé, avec un espace par équipe pour se reposer, manger et suivre la course${DOUZE_H.repasAccompagnant ? ` (repas accompagnant : environ ${DOUZE_H.repasAccompagnant} €, matin, midi et soir)` : ""}.`}
+                subtitle={`Pilotes et accompagnants se retrouvent dans un grand hangar chauffé, avec un espace par équipe pour se reposer, manger et suivre la course.${DOUZE_H.repasAccompagnant ? ` Accompagnants : ${DOUZE_H.repasAccompagnant} € par personne, repas du midi et du soir et accès à l'espace chauffé compris.` : ""}`}
               />
               <EmojiList items={ACCUEIL} className="mt-(--section-gap)" />
             </div>

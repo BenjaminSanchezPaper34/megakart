@@ -17,7 +17,7 @@ export const DOUZE_H = {
   arrivee: "minuit",
   accueil: "10h" as string | null,
   essais: "10h30",
-  /** Repas des pilotes compris (petit-déjeuner, midi, goûter, soir). Tarif par équipe, de 2 à 6 pilotes. */
+  /** Fiche équipage Vortex (04/12) : repas du midi et du soir offerts aux pilotes, boissons, espace chauffé. Tarif par équipe, de 2 à 6 pilotes. */
   prixEquipe: 1500,
   /** Emma et Benjamin, 04/11 : acompte par virement avant le 19/11, solde sur place. Le RIB vit dans les
    *  variables Vercel (DOUZE_H_TITULAIRE, DOUZE_H_IBAN, DOUZE_H_BIC) : ce dépôt est public. */
@@ -37,7 +37,7 @@ export const DOUZE_H = {
    *  30/11 (Emma) : nouvelle équipe confirmée → 13.
    *  À mettre à jour au fil des inscriptions. */
   placesPrises: 13,
-  /** Repas accompagnant (matin, midi, soir), environ 40 € ; boissons en libre-service. */
+  /** Accompagnant : 40 € par personne (repas du midi et du soir, boissons, espace chauffé sur bracelet). Fiche Vortex 04/12. */
   repasAccompagnant: 40 as number | null,
   karts: "Sodi RT10 390cc",
   /** Règlement vulgarisé, tel que décrit par Vortex en réunion. */
