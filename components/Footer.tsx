@@ -122,7 +122,7 @@ export default function Footer() {
             >
               <span aria-hidden="true" className="text-lg leading-none">🇬🇧</span> English
             </Link>
-            <p>© {new Date().getFullYear()} {SITE.name} — Tous droits réservés</p>
+            <p>© {new Date().getFullYear()} {SITE.name}. Tous droits réservés</p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <li>

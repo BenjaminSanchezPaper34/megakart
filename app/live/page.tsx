@@ -10,7 +10,7 @@ import EmojiCards from "@/components/system/EmojiCards";
 import CtaFinal from "@/components/system/CtaFinal";
 
 export const metadata: Metadata = {
-  title: "Chrono en direct — classement live Apex Timing",
+  title: "Chrono en direct : classement live Apex Timing",
   description:
     "Suivez le chronométrage en direct du circuit MegaKart à Vias : classement live, meilleur tour, temps par secteur. Le chrono Apex Timing du circuit, accessible depuis chez vous.",
   alternates: { canonical: "/live" },

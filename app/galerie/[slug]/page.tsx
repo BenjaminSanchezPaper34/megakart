@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!g) return {};
   const f = formatDate(g.date);
   return {
-    title: `${g.titre} — photos ${g.kicker}, ${f.day} ${f.monthFull} ${g.date.slice(0, 4)}`,
+    title: `${g.titre} : photos ${g.kicker}, ${f.day} ${f.monthFull} ${g.date.slice(0, 4)}`,
     description: `${g.accroche} ${g.count} photos à télécharger en qualité originale.`,
     alternates: { canonical: `/galerie/${g.path}` },
     openGraph: { images: [{ url: g.couverture }] },
@@ -66,7 +66,7 @@ export default async function GaleriePage({ params }: Params) {
 
       <PageHero
         short
-        image={{ src: g.couverture, alt: `${g.kicker} chez MegaKart — ${g.titre}` }}
+        image={{ src: g.couverture, alt: `${g.kicker} chez MegaKart : ${g.titre}` }}
         line1={g.titre}
         subtitle={`${f.weekday.charAt(0).toUpperCase()}${f.weekday.slice(1)} ${f.day} ${f.monthFull} ${g.date.slice(0, 4)} · ${g.kicker} · ${g.count} photos. ${g.accroche}`}
         action={<CopyLinkButton url={url} />}

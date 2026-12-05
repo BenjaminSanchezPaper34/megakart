@@ -1,4 +1,4 @@
-# MegaKart — Circuit de karting outdoor à Vias-plage (Hérault)
+# MegaKart : Circuit de karting outdoor à Vias-plage (Hérault)
 
 > Circuit de karting en plein air de 1000 m, homologué FFSA, à Vias-plage
 > entre Fabrikus World et Europark Indoor. Location de karts dès 3 ans sans
@@ -21,14 +21,14 @@
 - Fermeture annuelle : janvier et février (réouverture le 1er mars)
 
 ## Karts et tarifs (sessions de 8 min, sans réservation)
-- Baby Kart électrique : 5 € / 5 min — 3 à 6 ans, piste dédiée (nouveauté)
-- Kart Enfant 160cc : 13 € — 7 à 15 ans, taille min. 1,30 m
-- Kart Biplace : 25 € — dès 5 ans avec un adulte, double commande
-- Kart 280cc (Sodi RT8) : 17 € — dès 14 ans, taille min. 1,60 m
-- Kart 390cc (Sodi RT10) : 22 € — adultes
+- Baby Kart électrique : 5 € / 5 min, 3 à 6 ans, piste dédiée (nouveauté)
+- Kart Enfant 160cc : 13 €, 7 à 15 ans, taille min. 1,30 m
+- Kart Biplace : 25 €, dès 5 ans avec un adulte, double commande
+- Kart 280cc (Sodi RT8) : 17 €, dès 14 ans, taille min. 1,60 m
+- Kart 390cc (Sodi RT10) : 22 €, adultes
 - Tarif étudiant (université, sur présentation de la carte d'étudiant) : 280cc à 14 € au lieu de 17 €, 390cc à 17 € au lieu de 22 €
-- 250 RX 16 cv (injection) : 32 € — dès 18 ans, chrono de référence obligatoire
-- 250 RX 30 cv (compétition) : 45 € — accès sous conditions de chronos
+- 250 RX 16 cv (injection) : 32 €, dès 18 ans, chrono de référence obligatoire
+- 250 RX 30 cv (compétition) : 45 €, accès sous conditions de chronos
 - Paiement : CB, espèces, chèques-vacances
 - Équipement : casque fourni ; baskets obligatoires ; vêtements flottants interdits
 
@@ -47,29 +47,29 @@
 - Parking gratuit
 
 ## Agenda fin d'année 2026 (courses sur réservation par téléphone ou e-mail)
-- Les 100 Tours : dimanches 18 octobre et 6 décembre — endurance en relais sur les nouveaux
+- Les 100 Tours : dimanches 18 octobre et 6 décembre, endurance en relais sur les nouveaux
   Sodi RT10 390cc, par équipes de 2 ou 3 pilotes, 20 min essais/qualifications + 100 tours.
   Tarif à l'équipe : 177 € à trois (59 €/pilote) ou 176 € à deux (88 €/pilote).
   Inscription en ligne : https://megakart.fr/inscription/100-tours (le circuit confirme la place).
   Course terminée à 15 h 30 : le Pack Découverte du dimanche s'enchaîne l'après-midi
-- Journée des enfants (ex-Course Enfant) : dimanches 11 octobre, 8 novembre (complet) et 13 décembre — de 8 à 14 ans, 1,40 m minimum,
+- Journée des enfants (ex-Course Enfant) : dimanches 11 octobre, 8 novembre (complet) et 13 décembre, de 8 à 14 ans, 1,40 m minimum,
   Kart Enfant 160cc, 3 manches de 8 minutes, début 14 h, podium, 32 €/enfant.
   Inscription en ligne : https://megakart.fr/inscription/course-enfant (le circuit confirme la place)
-- Les 12 Heures : samedi 19 décembre — endurance de 12 h par équipes de 2 à 6 pilotes, organisée avec
+- Les 12 Heures : samedi 19 décembre, endurance de 12 h par équipes de 2 à 6 pilotes, organisée avec
   l'écurie Vortex : accueil 10 h, essais et qualifications 10 h 30, course de 12 h à minuit sur Sodi RT10.
   1 500 € l'équipe, repas du midi et du soir des pilotes compris (accompagnants 40 € par personne), acompte de 300 € par virement et solde sur place ; dès 14 ans ; 15 équipes maximum.
   L'équipe gagnante remporte une énorme coupe et un baptême en voiture Vortex ; d'autres lots à gagner.
   Inscription : https://megakart.fr/12-heures#formulaire
 - Rythme : une course adulte et une course enfant par mois, le dimanche
 - Nocturne Halloween : samedi 31 octobre, ouvert de 14 h à minuit
-- Trophée Plein Gaz : dimanche 15 novembre à 14h (reporté du 1er novembre) — 8 min essais + 8 min qualifications et course
+- Trophée Plein Gaz : dimanche 15 novembre à 14h (reporté du 1er novembre), 8 min essais + 8 min qualifications et course
   de 12 tours en Sodi RT10 390cc, puis dernière course de 10 min en RX250 Rotax pour tous (sans élimination), 85 €/pilote, dès 15 ans ; à gagner : un baptême en voiture Vortex.
   Inscription en ligne : https://megakart.fr/inscription/plein-gaz (1 à 4 pilotes par envoi, le circuit confirme la place)
-- Mercredi à volonté : tous les mercredis hors vacances scolaires, du 16 septembre à décembre —
+- Mercredi à volonté : tous les mercredis hors vacances scolaires, du 16 septembre à décembre,
   roulage à volonté, 29 € enfant, 59 € en 280cc, 69 € en 390cc (selon conditions)
 - 2 tickets achetés = 1 offert : les jours d'ouverture des vacances de Noël (19–31 décembre) ;
   pendant les vacances, une seule offre par jour, le 2+1
-- Pack Découverte : les dimanches hors vacances scolaires, jusqu'en décembre — 3 sessions de 8 min
+- Pack Découverte : les dimanches hors vacances scolaires, jusqu'en décembre, 3 sessions de 8 min
   (390cc, 390cc, RX250 16 CV) avec coaching privé offert par un moniteur, 49 € au lieu de 76 €
 - Réservation des courses et du Pack Découverte : par téléphone ou par e-mail ; les 100 Tours, la Journée des enfants et le Trophée Plein Gaz aussi en ligne
 
@@ -79,15 +79,15 @@
 - Entreprises & CE : team building, privatisation possible
 
 ## Pages
-- / : accueil — présentation du circuit, flotte, événements, avis, infos pratiques
+- / : accueil, présentation du circuit, flotte, événements, avis, infos pratiques
 - / (accueil, section #flotte) : les 7 karts avec prix et conditions d'accès + sélecteur par âge ; FAQ en bas de l'accueil
 - /12-heures : Les 12 Heures de MegaKart, endurance par équipes du samedi 19 décembre 2026
-  avec l'écurie Vortex — format, paddock, inscription (1 500 € l'équipe)
+  avec l'écurie Vortex, format, paddock, inscription (1 500 € l'équipe)
 - /live : chrono en direct du circuit (live timing Apex Timing, chargement au clic)
-- /inscription/100-tours : page des 100 Tours — inscription d'une équipe de 2 ou 3 pilotes (date préremplie), puis tout le détail de la course
-- /inscription/course-enfant : page de la Journée des enfants — inscription d'un ou plusieurs enfants (8-14 ans), puis le détail
-- /inscription/plein-gaz : page du Trophée Plein Gaz — inscription d'un à quatre pilotes, puis le détail
-- /agenda : le programme de fin d'année 2026 — courses (100 Tours, Trophée Plein Gaz,
+- /inscription/100-tours : page des 100 Tours, inscription d'une équipe de 2 ou 3 pilotes (date préremplie), puis tout le détail de la course
+- /inscription/course-enfant : page de la Journée des enfants, inscription d'un ou plusieurs enfants (8-14 ans), puis le détail
+- /inscription/plein-gaz : page du Trophée Plein Gaz, inscription d'un à quatre pilotes, puis le détail
+- /agenda : le programme de fin d'année 2026, courses (100 Tours, Trophée Plein Gaz,
   courses enfants) et offres (mercredi à volonté, 2 tickets = 1 offert,
   Pack Découverte coaching), avec toutes les dates
 - /la-piste : caractéristiques techniques, sécurité, chrono, et la frise historique du circuit
@@ -95,11 +95,11 @@
 - /anniversaire : anniversaire karting enfant (dès 3 ans) et adulte, déroulé, FAQ, formulaire de devis
 - /evg-evjf : enterrement de vie de garçon ou de jeune fille, course sur mesure, dès 7 personnes, FAQ, devis
 - /team-building : team building, sorties CE et séminaires, challenges par équipes, privatisation jusqu'à 60 personnes, FAQ, devis
-- /evenements : les 3 formules privées sur une page — anniversaires (déroulé, dès 7 participants), EVG/EVJF, entreprises & CE (team building, privatisation jusqu'à 60), FAQ, formulaire de demande de devis
-- /photos : photos & vidéos — réels verticaux du circuit, galerie (sessions jour et nocturnes, Baby Kart, vues aériennes)
+- /evenements : les 3 formules privées sur une page, anniversaires (déroulé, dès 7 participants), EVG/EVJF, entreprises & CE (team building, privatisation jusqu'à 60), FAQ, formulaire de demande de devis
+- /photos : photos & vidéos, réels verticaux du circuit, galerie (sessions jour et nocturnes, Baby Kart, vues aériennes)
 - /galerie/<nom> : galeries photos des courses et événements (Course Enfants, sorties d'entreprise, sessions), photos téléchargeables en qualité originale ; listées sur /photos
 - /contact : téléphone, horaires, adresse, itinéraire et carte (réseaux sociaux dans le pied de page)
-- /en : English summary — prices, opening hours, directions (tourist-friendly)
+- /en : English summary, prices, opening hours, directions (tourist-friendly)
 - /mentions-legales : éditeur du site (SARL PAINA), hébergeur, propriété intellectuelle
 - /confidentialite : données, mesure d'audience sans cookie, services tiers chargés au clic
 

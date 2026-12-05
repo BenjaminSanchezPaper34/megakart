@@ -11,7 +11,7 @@ import RangeeDefilante from "@/components/system/RangeeDefilante";
 import CtaFinal from "@/components/system/CtaFinal";
 
 export const metadata: Metadata = {
-  title: "Photos & vidéos — le circuit en plein jour et en nocturne",
+  title: "Photos & vidéos : le circuit en plein jour et en nocturne",
   description:
     "Le circuit MegaKart en images et en vidéo : réels du circuit, sessions de jour et nocturnes, Baby Kart, biplace, drapeau à damier et vues aériennes du 1000 m de Vias-plage.",
   alternates: { canonical: "/photos" },

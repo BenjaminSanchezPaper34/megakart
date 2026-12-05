@@ -196,7 +196,7 @@ export function agendaJsonLd(
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${SITE_URL}/agenda`,
-    name: "Agenda MegaKart — courses & offres de fin d'année 2026",
+    name: "Agenda MegaKart : courses & offres de fin d'année 2026",
     mainEntity: {
       "@type": "ItemList",
       itemListElement: items.map((e, i) => ({
@@ -204,7 +204,7 @@ export function agendaJsonLd(
         position: i + 1,
         item: {
           "@type": "Event",
-          name: `${e.name} — MegaKart Vias`,
+          name: `${e.name}, MegaKart Vias`,
           startDate: e.heure ? `${e.date}T${e.heure}:00+01:00` : e.date,
           // Toutes ces dates sont des journées uniques.
           endDate: e.date,

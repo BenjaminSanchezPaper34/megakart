@@ -154,7 +154,7 @@ export default function FleetCarousel({ karts }: { karts: Kart[] }) {
             {reco && (
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-chalk-60" aria-live="polite">
                 <span className="display text-lg text-flag">{reco.primary.name} · {reco.primary.price} €</span>{" "}
-                — {reco.message}
+                : {reco.message}
               </p>
             )}
           </div>

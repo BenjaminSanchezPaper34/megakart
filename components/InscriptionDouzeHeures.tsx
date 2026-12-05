@@ -206,7 +206,7 @@ export default function InscriptionDouzeHeures({ dateLabel }: { dateLabel: strin
       {/* Capitaine */}
       <fieldset className="flex flex-col gap-5">
         <legend className="display mb-1 text-lg text-chalk">
-          Le capitaine <span className="text-chalk-60">— 1er pilote et contact de l&rsquo;équipe</span>
+          Le capitaine <span className="text-chalk-60">(1er pilote et contact de l&rsquo;équipe)</span>
         </legend>
         <Field id="captain-name" label="Nom et prénom" error={errors["captain.name"]}>
           <input
@@ -255,7 +255,7 @@ export default function InscriptionDouzeHeures({ dateLabel }: { dateLabel: strin
       {/* Coéquipiers — facultatifs */}
       <fieldset className="flex flex-col gap-5">
         <legend className="display mb-1 text-lg text-chalk">
-          Les coéquipiers <span className="text-chalk-60">— facultatif, à compléter plus tard si besoin</span>
+          Les coéquipiers <span className="text-chalk-60">(facultatif, à compléter plus tard si besoin)</span>
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {Array.from({ length: nbPilotes - 1 }, (_, i) => (
@@ -301,7 +301,7 @@ export default function InscriptionDouzeHeures({ dateLabel }: { dateLabel: strin
         />
       </Field>
 
-      <Field id="message" label="Un mot pour les organisateurs" hint="Facultatif — niveau de l'équipe, contraintes, questions…">
+      <Field id="message" label="Un mot pour les organisateurs" hint="Facultatif : niveau de l'équipe, contraintes, questions…">
         <textarea
           id="message"
           className={`${INPUT} min-h-28 resize-y`}

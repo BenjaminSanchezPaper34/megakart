@@ -49,7 +49,7 @@ const table = (rows: string) =>
 
 /* Le bloc « à faire » en tête de la fiche interne : la balle est dans le camp du circuit. */
 const aFaire = (qui: string) =>
-  `<div style="margin:0 0 18px;padding:12px 14px;background:#fff1f1;border-left:4px solid #e3051b;font-size:15px;line-height:1.5;color:#111"><strong>À faire :</strong> confirmer la place à ${esc(qui)} — répondre à ce message suffit, il lui écrit directement.</div>`;
+  `<div style="margin:0 0 18px;padding:12px 14px;background:#fff1f1;border-left:4px solid #e3051b;font-size:15px;line-height:1.5;color:#111"><strong>À faire :</strong> confirmer la place à ${esc(qui)}. Répondre à ce message suffit, il lui écrit directement.</div>`;
 
 const shell = (inner: string) =>
   `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:28px 22px;color:#111">${inner}
@@ -67,8 +67,8 @@ const delai = `Le circuit revient vers vous <strong>sous 48 heures</strong>, par
 function recapCentTours(d: Inscription, dateLabel: string) {
   const t = teamPricing(d.teamSize);
   return table(
-    row("Course", `Les 100 Tours — ${dateLabel}`) +
-      row("Équipe", `${d.team} — ${d.teamSize} pilotes`) +
+    row("Course", `Les 100 Tours, ${dateLabel}`) +
+      row("Équipe", `${d.team}, ${d.teamSize} pilotes`) +
       row("Tarif", `${t.perPilot}€ par pilote · ${t.total}€ l'équipe`) +
       row("Capitaine", d.captain.name) +
       row("Téléphone", d.captain.phone) +
@@ -98,11 +98,11 @@ async function envoyerCentTours(resend: Resend, raw: unknown) {
   });
   await resend.emails.send({
     from: FROM, to: d.captain.email, replyTo: TO,
-    subject: `Votre équipe est pré-inscrite aux 100 Tours — ${dateLabel}`,
+    subject: `Votre équipe est pré-inscrite aux 100 Tours, ${dateLabel}`,
     html: shell(`<h2 style="margin:0 0 6px;font-size:22px">C'est noté, ${esc(d.captain.name)} !</h2>
       <p style="margin:0 0 18px;color:#555;line-height:1.55">Votre équipe <strong>${esc(d.team)}</strong> est pré-inscrite aux 100 Tours du <strong>${esc(dateLabel)}</strong>. ${delai}</p>
       ${recapCentTours(d, dateLabel)}
-      ${encart(`<strong style="color:#111">Le format</strong> — ${esc(op?.facts.join(" · ") ?? "")}.<br><strong style="color:#111">Votre tarif</strong> — équipe de ${d.teamSize} : ${t.perPilot}€ par pilote, soit ${t.total}€ l'équipe.`)}`),
+      ${encart(`<strong style="color:#111">Le format</strong> : ${esc(op?.facts.join(" · ") ?? "")}.<br><strong style="color:#111">Votre tarif</strong> : équipe de ${d.teamSize}, ${t.perPilot}€ par pilote, soit ${t.total}€ l'équipe.`)}`),
   });
   if (veutInfos(raw)) await ajouterContact(d.captain.email, d.captain.name, "100-tours");
   return { status: 200, body: { ok: true } };
@@ -115,12 +115,12 @@ function recapEnfant(d: InscriptionEnfant, dateLabel: string) {
       const age = ageAu(e.naissance, d.date);
       return row(
         d.enfants.length > 1 ? `Enfant ${i + 1}` : "Enfant",
-        `${e.prenom} ${e.nom} — ${age} ans (né·e le ${e.naissance.split("-").reverse().join("/")}), ${e.taille} cm${e.habitue ? ", a déjà roulé chez MegaKart" : ", première fois"}`
+        `${e.prenom} ${e.nom}, ${age} ans (né·e le ${e.naissance.split("-").reverse().join("/")}), ${e.taille} cm${e.habitue ? ", a déjà roulé chez MegaKart" : ", première fois"}`
       );
     })
     .join("");
   return table(
-    row("Course", `Journée des enfants — ${dateLabel}, début ${ENFANT.debut}`) +
+    row("Course", `Journée des enfants, ${dateLabel}, début ${ENFANT.debut}`) +
       enfants +
       row("Tarif", `${ENFANT.prix}€ par enfant · ${ENFANT.prix * d.enfants.length}€ au total`) +
       row("Parent", d.parent.name) +
@@ -150,11 +150,11 @@ async function envoyerEnfant(resend: Resend, raw: unknown) {
   });
   await resend.emails.send({
     from: FROM, to: d.parent.email, replyTo: TO,
-    subject: `${prenoms} : pré-inscription à la Journée des enfants — ${dateLabel}`,
+    subject: `${prenoms} : pré-inscription à la Journée des enfants, ${dateLabel}`,
     html: shell(`<h2 style="margin:0 0 6px;font-size:22px">C'est noté, ${esc(d.parent.name)} !</h2>
       <p style="margin:0 0 18px;color:#555;line-height:1.55"><strong>${esc(prenoms)}</strong> ${d.enfants.length > 1 ? "sont pré-inscrits" : "est pré-inscrit·e"} à la Journée des enfants du <strong>${esc(dateLabel)}</strong>. ${delai}</p>
       ${recapEnfant(d, dateLabel)}
-      ${encart(`<strong style="color:#111">Le jour J</strong> — rendez-vous à ${ENFANT.debut} au circuit ; casque fourni, baskets obligatoires, vêtements flottants interdits. Prévoir une pièce d'identité de l'enfant : l'âge et la taille sont vérifiés à l'accueil.<br><strong style="color:#111">Le format</strong> — ${esc(op?.facts.join(" · ") ?? "")}.<br><strong style="color:#111">Tarif</strong> — ${ENFANT.prix}€ par enfant, réglé sur place.`)}`),
+      ${encart(`<strong style="color:#111">Le jour J</strong> : rendez-vous à ${ENFANT.debut} au circuit ; casque fourni, baskets obligatoires, vêtements flottants interdits. Prévoir une pièce d'identité de l'enfant : l'âge et la taille sont vérifiés à l'accueil.<br><strong style="color:#111">Le format</strong> : ${esc(op?.facts.join(" · ") ?? "")}.<br><strong style="color:#111">Tarif</strong> : ${ENFANT.prix}€ par enfant, réglé sur place.`)}`),
   });
   if (veutInfos(raw)) await ajouterContact(d.parent.email, d.parent.name, "course-enfant");
   return { status: 200, body: { ok: true } };
@@ -214,8 +214,8 @@ async function envoyerPleinGaz(resend: Resend, raw: unknown) {
 function recapDouzeH(d: InscriptionDouzeH, dateLabel: string) {
   const autres = d.pilots.map((n, i) => row(`${i + 2}e pilote`, n || "à communiquer")).join("");
   return table(
-    row("Course", `Les 12 Heures — ${dateLabel}, ${DOUZE_H.depart} → ${DOUZE_H.arrivee}`) +
-      row("Équipe", `${d.team} — ${d.nbPilotes} pilotes`) +
+    row("Course", `Les 12 Heures, ${dateLabel}, ${DOUZE_H.depart} → ${DOUZE_H.arrivee}`) +
+      row("Équipe", `${d.team}, ${d.nbPilotes} pilotes`) +
       (d.profil ? row("Profil", d.profil) : "") +
       (d.societe ? row("Entreprise", d.societe) : "") +
       row("Tarif", `${prixEquipe()} l'équipe`) +
@@ -260,7 +260,7 @@ async function envoyerDouzeH(resend: Resend, raw: unknown) {
   });
   await resend.emails.send({
     from: FROM, to: d.captain.email, replyTo: TO,
-    subject: `Votre équipe est pré-inscrite aux 12 Heures — ${dateLabel}`,
+    subject: `Votre équipe est pré-inscrite aux 12 Heures, ${dateLabel}`,
     html: shell(`<h2 style="margin:0 0 6px;font-size:22px">C'est noté, ${esc(d.captain.name)} !</h2>
       <p style="margin:0 0 18px;color:#555;line-height:1.55">Votre équipe <strong>${esc(d.team)}</strong> est pré-inscrite aux 12 Heures du <strong>${esc(dateLabel)}</strong>, organisées avec l'écurie Vortex. ${delai}</p>
       ${encartAcompte(d.team)}
@@ -300,12 +300,12 @@ async function envoyerEvenement(resend: Resend, raw: unknown) {
     subject: `Demande ${formuleLabel} · ${dateLabel} · ${d.participants} pers. · ${d.contact.name}`,
     html: shell(`<h2 style="margin:0 0 6px;font-size:22px">Nouvelle demande d'événement : ${esc(formuleLabel)}</h2>
       <p style="margin:0 0 14px;color:#555">Reçue depuis le formulaire de la page Événements.</p>
-      <div style="margin:0 0 18px;padding:12px 14px;background:#fff1f1;border-left:4px solid #e3051b;font-size:15px;line-height:1.5;color:#111"><strong>À faire :</strong> rappeler ${esc(d.contact.name)} pour construire la formule — répondre à ce message suffit, il lui écrit directement.</div>
+      <div style="margin:0 0 18px;padding:12px 14px;background:#fff1f1;border-left:4px solid #e3051b;font-size:15px;line-height:1.5;color:#111"><strong>À faire :</strong> rappeler ${esc(d.contact.name)} pour construire la formule. Répondre à ce message suffit, il lui écrit directement.</div>
       ${recapEvenement(d, formuleLabel, dateLabel)}`),
   });
   await resend.emails.send({
     from: FROM, to: d.contact.email, replyTo: TO,
-    subject: `Votre demande ${formuleLabel.toLowerCase()} chez MegaKart — ${dateLabel}`,
+    subject: `Votre demande ${formuleLabel.toLowerCase()} chez MegaKart, ${dateLabel}`,
     html: shell(`<h2 style="margin:0 0 6px;font-size:22px">Demande bien reçue, ${esc(d.contact.name)} !</h2>
       <p style="margin:0 0 18px;color:#555;line-height:1.55">Merci pour votre demande (<strong>${esc(formuleLabel)}</strong>, ${esc(dateLabel)}). Le circuit revient vers vous <strong>sous 48 heures</strong>, par téléphone ou par e-mail, pour construire la formule avec vous. Si quelque chose change d'ici là, répondez simplement à ce message.</p>
       ${recapEvenement(d, formuleLabel, dateLabel)}

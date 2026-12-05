@@ -153,7 +153,7 @@ export default function PhotoMosaic() {
     <div
       ref={rowRef}
       className="cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing"
-      aria-label="Photos du circuit — défilement automatique, à faire glisser"
+      aria-label="Photos du circuit : défilement automatique, à faire glisser"
     >
       {/* Deux copies de la bande : la position boucle sans couture sur la moitié. */}
       <div ref={trackRef} className="flex w-max items-center will-change-transform">

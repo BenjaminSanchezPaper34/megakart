@@ -45,7 +45,7 @@ function jsonldEvents(today = jourParis()) {
 }
 
 export const metadata: Metadata = {
-  title: "Agenda — courses, trophées & offres de fin d'année 2026",
+  title: "Agenda : courses, trophées & offres de fin d'année 2026",
   description:
     "Le programme MegaKart à Vias : Les 100 Tours, Trophée Plein Gaz, courses enfants, mercredis à volonté et Pack Découverte avec coaching. Le calendrier complet de fin 2026, jour par jour.",
   alternates: { canonical: "/agenda" },

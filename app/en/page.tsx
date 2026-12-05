@@ -8,7 +8,7 @@ import PageHero from "@/components/system/PageHero";
 import CtaFinal from "@/components/system/CtaFinal";
 
 export const metadata: Metadata = {
-  title: "Go-Karting in Vias-Plage — 1000 m outdoor track, ages 3+",
+  title: "Go-Karting in Vias-Plage: 1000 m outdoor track, ages 3+",
   description:
     "MegaKart: 1000 m outdoor go-kart circuit in Vias-Plage (Hérault, South of France), next to the campsites, between Fabrikus and Europark Indoor. No booking needed, karts from age 3, open daily 10 am – 12:30 am in summer.",
   alternates: {
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
 const KART_EN: Record<string, { name: string; desc: string }> = {
   "baby-kart": { name: "Baby Kart", desc: "Electric, ages 3–6, dedicated mini track" },
   "kart-enfant": { name: "Junior Kart", desc: "160cc, ages 7–15, min. height 1.30 m" },
-  biplace: { name: "Two-seater", desc: "Ride together — from age 5 with an adult" },
+  biplace: { name: "Two-seater", desc: "Ride together, from age 5 with an adult" },
   "280cc": { name: "280cc Kart", desc: "From age 14, min. height 1.60 m" },
-  "390cc": { name: "390cc Kart", desc: "Adults — more power, more grip" },
+  "390cc": { name: "390cc Kart", desc: "Adults: more power, more grip" },
   "250-rx-16": { name: "250 RX · 16 hp", desc: "Racing kart, adults, reference lap time required" },
-  "250-rx-30": { name: "250 RX · 30 hp", desc: "Competition — lap-time conditions apply" },
+  "250-rx-30": { name: "250 RX · 30 hp", desc: "Competition: lap-time conditions apply" },
 };
 
 export default function EnglishPage() {
@@ -42,7 +42,7 @@ export default function EnglishPage() {
             "@type": "WebPage",
             "@id": `${SITE_URL}/en`,
             inLanguage: "en",
-            name: "Go-Karting in Vias-Plage — MegaKart",
+            name: "Go-Karting in Vias-Plage · MegaKart",
             isPartOf: { "@id": `${SITE_URL}/#website` },
             about: { "@id": `${SITE_URL}/#business` },
           }),
@@ -132,7 +132,7 @@ export default function EnglishPage() {
               {SITE.address.zip} {SITE.address.city}, France
               <br />
               On the Vias-Plage road, between Fabrikus World and Europark
-              Indoor — minutes from the campsites. Free parking. Ice
+              Indoor, minutes from the campsites. Free parking. Ice
               creams, slushies and cold drinks at the trackside stand,
               with a shaded terrace.
             </address>

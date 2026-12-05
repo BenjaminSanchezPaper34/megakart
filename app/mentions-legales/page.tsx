@@ -44,11 +44,11 @@ export default function MentionsLegalesPage() {
               {SITE.address.city}
               <br />
               {SITE.company.siren} R.C.S. {SITE.company.rcs} (n° de gestion{" "}
-              {SITE.company.rcsNumber}) — N° TVA intracommunautaire{" "}
-              {SITE.company.vat} — Code NAF {SITE.company.naf} (
+              {SITE.company.rcsNumber}), N° TVA intracommunautaire{" "}
+              {SITE.company.vat}, Code NAF {SITE.company.naf} (
               {SITE.company.nafLabel})
               <br />
-              Téléphone : {SITE.phone} — E-mail :{" "}
+              Téléphone : {SITE.phone}, E-mail :{" "}
               <a href={`mailto:${SITE.email}`} className="link-under text-chalk">
                 {SITE.email}
               </a>
@@ -95,8 +95,7 @@ export default function MentionsLegalesPage() {
                 className="link-under font-semibold text-chalk"
               >
                 Paper34
-              </a>{" "}
-              — studio web, Hérault.
+              </a>, studio web, Hérault.
             </p>
           </div>
         </div>

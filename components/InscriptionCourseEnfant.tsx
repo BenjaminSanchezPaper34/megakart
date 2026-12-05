@@ -41,9 +41,9 @@ function verdict(e: EnfantSaisi, date: string): { age?: number; ok: boolean; tex
   if (age === null) return null;
   const taille = Number(e.taille) || 0;
   if (age < ENFANT.ageMin || age > ENFANT.ageMax)
-    return { age, ok: false, texte: `${age} ans le jour de la course — la course est ouverte de ${ENFANT.ageMin} à ${ENFANT.ageMax} ans.` };
+    return { age, ok: false, texte: `${age} ans le jour de la course : la course est ouverte de ${ENFANT.ageMin} à ${ENFANT.ageMax} ans.` };
   if (e.taille && taille < ENFANT.tailleMin)
-    return { age, ok: false, texte: `${taille} cm — il faut 1,40 m pour atteindre les pédales du Kart Enfant.` };
+    return { age, ok: false, texte: `${taille} cm : il faut 1,40 m pour atteindre les pédales du Kart Enfant.` };
   if (!e.taille) return { age, ok: true, texte: `${age} ans le jour de la course.` };
   return { age, ok: true, texte: `${age} ans et ${taille} cm : c'est bon pour la grille.` };
 }
@@ -208,7 +208,7 @@ export default function InscriptionCourseEnfant({ dates }: { dates: DateOption[]
 
       {/* Parent */}
       <fieldset className="flex flex-col gap-5 border-t border-white/10 pt-6">
-        <legend className="display mb-1 text-lg text-chalk">Le parent <span className="text-chalk-60">— responsable légal, contact du circuit</span></legend>
+        <legend className="display mb-1 text-lg text-chalk">Le parent <span className="text-chalk-60">(responsable légal, contact du circuit)</span></legend>
         <Field id="parent-name" label="Nom et prénom" error={errors["parent.name"]}>
           <input id="parent-name" className={INPUT} value={parent.name} onChange={(e) => setParent({ ...parent, name: e.target.value })} autoComplete="name" maxLength={80} aria-invalid={Boolean(errors["parent.name"])} disabled={disabled} />
         </Field>

@@ -21,7 +21,7 @@ export default function Logo({
   return (
     <Link
       href="/"
-      aria-label="MegaKart — retour à l'accueil"
+      aria-label="MegaKart : retour à l'accueil"
       className={`group inline-flex items-center ${className}`}
     >
       {banner ? (

@@ -111,7 +111,7 @@ export default function InscriptionCentTours({ dates }: { dates: DateOption[] })
         </h2>
         <p className="mt-4 text-base leading-relaxed text-chalk-60">
           Un récapitulatif part à l&rsquo;instant sur <strong className="text-chalk">{captain.email}</strong>{" "}
-          — {teamSize} pilotes, {teamPricing(teamSize).perPilot}€ chacun.
+          ({teamSize} pilotes, {teamPricing(teamSize).perPilot}€ chacun).
           Le circuit revient vers vous pour confirmer votre place aux 100 Tours
           {chosen ? ` du ${chosen.label}` : ""}. Une question d&rsquo;ici là ? Le {SITE.phone} répond
           aux heures d&rsquo;ouverture.
@@ -240,7 +240,7 @@ export default function InscriptionCentTours({ dates }: { dates: DateOption[] })
       {/* Capitaine */}
       <fieldset className="flex flex-col gap-5">
         <legend className="display mb-1 text-lg text-chalk">
-          Le capitaine <span className="text-chalk-60">— 1er pilote et contact de l&rsquo;équipe</span>
+          Le capitaine <span className="text-chalk-60">(1er pilote et contact de l&rsquo;équipe)</span>
         </legend>
         <Field id="captain-name" label="Nom et prénom" error={errors["captain.name"]}>
           <input
@@ -293,7 +293,7 @@ export default function InscriptionCentTours({ dates }: { dates: DateOption[] })
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {Array.from({ length: teamSize - 1 }, (_, i) => (
-            <Field key={i} id={`pilot-${i}`} label={`${i + 2}e pilote — nom et prénom`} error={errors[`pilots.${i}`]}>
+            <Field key={i} id={`pilot-${i}`} label={`${i + 2}e pilote : nom et prénom`} error={errors[`pilots.${i}`]}>
               <input
                 id={`pilot-${i}`}
                 className={INPUT}
@@ -313,7 +313,7 @@ export default function InscriptionCentTours({ dates }: { dates: DateOption[] })
       </fieldset>
 
       {/* Expérience & message */}
-      <Field id="experience" label="Votre expérience" hint="Facultatif — ça aide le circuit à préparer le briefing.">
+      <Field id="experience" label="Votre expérience" hint="Facultatif : ça aide le circuit à préparer le briefing.">
         <select
           id="experience"
           className={INPUT}
@@ -321,7 +321,7 @@ export default function InscriptionCentTours({ dates }: { dates: DateOption[] })
           onChange={(e) => setExperience(e.target.value)}
           disabled={disabled}
         >
-          <option value="">—</option>
+          <option value="">Choisir</option>
           {EXPERIENCES.map((x) => (
             <option key={x} value={x}>
               {x}

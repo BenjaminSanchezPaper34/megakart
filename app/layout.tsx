@@ -25,7 +25,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MegaKart — Karting à Vias-plage · Circuit outdoor 1000 m, dès 3 ans",
+    default: "MegaKart : Karting à Vias-plage · Circuit outdoor 1000 m, dès 3 ans",
     template: "%s · MegaKart Vias",
   },
   description:

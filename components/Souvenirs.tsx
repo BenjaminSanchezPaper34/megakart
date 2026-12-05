@@ -44,7 +44,7 @@ export default function Souvenirs() {
                     <a key={v.src} href={url ?? undefined} target="_blank" rel="noopener" className="group overflow-hidden rounded-xl">
                       <Image
                         src={v.src}
-                        alt={`${g.kicker} chez MegaKart — ${g.title}`}
+                        alt={`${g.kicker} chez MegaKart : ${g.title}`}
                         width={v.width}
                         height={v.height}
                         sizes="(min-width: 1024px) 130px, 28vw"

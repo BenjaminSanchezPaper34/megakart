@@ -21,7 +21,7 @@ const RESTANTES = placesRestantes();
 const OP = getOperation("12-heures")!;
 
 export const metadata: Metadata = {
-  title: `Les 12 Heures — endurance par équipes avec Vortex, ${DATE_LABEL}`,
+  title: `Les 12 Heures : endurance par équipes avec Vortex, ${DATE_LABEL}`,
   description: `Douze heures d'endurance par équipes de ${DOUZE_H.pilotesMin} à ${DOUZE_H.pilotesMax} pilotes au circuit MegaKart de Vias, avec l'écurie Vortex. ${DATE_LABEL}, de ${DOUZE_H.depart} à ${DOUZE_H.arrivee}. ${DOUZE_H.placesMax} équipes maximum.`,
   alternates: { canonical: "/12-heures" },
   // Image de partage : app/12-heures/opengraph-image.jpg (visuel événement 1,91:1, comme
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     siteName: "MegaKart",
     url: "/12-heures",
-    title: "Les 12 Heures MegaKart × Vortex — samedi 19 décembre",
+    title: "Les 12 Heures MegaKart × Vortex : samedi 19 décembre",
     description: "12 heures d'endurance par équipes, de midi à minuit, à Vias-plage. Une énorme coupe et un baptême en voiture Vortex pour l'équipe gagnante. 15 équipes maximum.",
   },
 };
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const EVENT_JSONLD = {
   "@context": "https://schema.org",
   "@type": "SportsEvent",
-  name: "Les 12 Heures de MegaKart — endurance par équipes avec l'écurie Vortex",
+  name: "Les 12 Heures de MegaKart : endurance par équipes avec l'écurie Vortex",
   startDate: `${DOUZE_H.date}T12:00:00+01:00`,
   // Arrivée à minuit pile : le lendemain à 00:00 (même heure que l'événement Facebook).
   endDate: "2026-12-20T00:00:00+01:00",

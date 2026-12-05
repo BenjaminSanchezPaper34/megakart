@@ -9,7 +9,7 @@ import { join } from "node:path";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "MegaKart — circuit de karting outdoor de 1000 m à Vias-plage, dès 3 ans";
+  "MegaKart, circuit de karting outdoor de 1000 m à Vias-plage, dès 3 ans";
 
 export default async function OpengraphImage() {
   const [photo, logo] = await Promise.all([

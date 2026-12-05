@@ -188,7 +188,7 @@ export default function Reviews() {
         data-reveal
         className="no-scrollbar mt-(--section-gap) flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth"
         style={{ paddingInline: "var(--site-gutter)", scrollPaddingInline: "var(--site-gutter)" }}
-        aria-label="Avis Google des visiteurs — défilement horizontal"
+        aria-label="Avis Google des visiteurs : défilement horizontal"
       >
         {REVIEWS.map((r) => (
           <figure

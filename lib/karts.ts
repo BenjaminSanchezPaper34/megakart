@@ -139,7 +139,7 @@ export const KARTS: Kart[] = [
     badge: "Compétition",
     image: "sodi/uniforme-250rx.webp",
     priceHint: "Les sessions loisir démarrent à 17 €",
-    note: "Accès après un chrono validé en 390cc — voir les moniteurs.",
+    note: "Accès après un chrono validé en 390cc : voir les moniteurs.",
     accent: "red",
   },
 ];
@@ -194,7 +194,7 @@ export function recommend(
       primary: getKart("biplace"),
       alternatives: [getKart("baby-kart")],
       message:
-        "En dessous de 1,30 m, on partage un biplace avec un adulte — double volant, doubles sensations.",
+        "En dessous de 1,30 m, on partage un biplace avec un adulte, double volant, doubles sensations.",
     };
   }
   if (age <= 17) {
@@ -210,7 +210,7 @@ export function recommend(
       primary: getKart("kart-enfant"),
       alternatives: [getKart("biplace")],
       message:
-        "Encore un peu court pour le 280cc (1,60 m minimum) — le Kart Enfant reste une belle machine.",
+        "Encore un peu court pour le 280cc (1,60 m minimum), le Kart Enfant reste une belle machine.",
     };
   }
   if (confirmed) {
@@ -218,7 +218,7 @@ export function recommend(
       primary: getKart("250-rx-30"),
       alternatives: [getKart("250-rx-16"), getKart("390cc")],
       message:
-        "Pilote confirmé ? Les 250 RX injection vous attendent — accès aux 30 cv sous conditions de chronos.",
+        "Pilote confirmé ? Les 250 RX injection vous attendent, accès aux 30 cv sous conditions de chronos.",
     };
   }
   return {

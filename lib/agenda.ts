@@ -55,7 +55,7 @@ export const RACES: Operation[] = [
     accent: "race",
     summary: "Endurance adulte en relais sur les nouveaux Sodi RT10 390cc : équipes de 2 ou 3 pilotes, 100 tours au compteur.",
     details: [
-      "Le format le plus long de l'année, et il se court sur les nouveaux Sodi RT10 390cc : vous montez une équipe de deux ou trois pilotes et vous vous relayez sur 100 tours de circuit. Gestion du trafic, régularité, choix des relais — une vraie course d'endurance, chronométrée au dixième par Apex Timing.",
+      "Le format le plus long de l'année, et il se court sur les nouveaux Sodi RT10 390cc : vous montez une équipe de deux ou trois pilotes et vous vous relayez sur 100 tours de circuit. Gestion du trafic, régularité, choix des relais : une vraie course d'endurance, chronométrée au dixième par Apex Timing.",
       "Rendez-vous à 10h, premiers tours de roue à 10h15 : 20 minutes d'essais et de qualifications pour installer la grille, puis départ lancé pour 100 tours. Le classement défile en direct sur l'écran géant.",
       "Le tarif suit l'équipe, pas le nombre de pilotes : 177€ à trois, soit 59€ chacun ; 176€ à deux, soit 88€ chacun. À deux, on partage la même course en deux relais plus longs.",
       "La course est terminée à 15h30 : l'après-midi reste ouvert. Hors vacances scolaires, le Pack Découverte du dimanche s'enchaîne pour ceux qui veulent prolonger avec un moniteur.",
@@ -66,13 +66,13 @@ export const RACES: Operation[] = [
       "Équipes de 2 ou 3 pilotes",
       "20 min essais + qualifications",
       "Course de 100 tours en relais",
-      "Terminé à 15h30 — l'après-midi reste ouvert",
+      "Terminé à 15h30, l'après-midi reste ouvert",
       "Classement live Apex Timing",
     ],
     price: "59€ / pilote",
     endsAt: "15h30",
     priceValue: 59,
-    priceNote: "en équipe de 3 — 88€ en équipe de 2",
+    priceNote: "en équipe de 3, 88€ en équipe de 2",
     reservation: true,
     signup: "/inscription/100-tours",
     essentiel: ["Rendez-vous à 10h, départ à 10h15", "Équipes de 2 ou 3 pilotes", "100 tours en relais, Sodi RT10 390cc"],
@@ -84,7 +84,7 @@ export const RACES: Operation[] = [
     kicker: "Le grand trophée d'automne",
     name: "Trophée Plein Gaz",
     accent: "flag",
-    summary: "Qualifs et course en 390cc, dernière course en RX250 pour tous — avec un baptême en voiture Vortex à gagner.",
+    summary: "Qualifs et course en 390cc, dernière course en RX250 pour tous, avec un baptême en voiture Vortex à gagner.",
     details: [
       "Le grand rendez-vous du 15 novembre : un vrai week-end de Grand Prix condensé en une journée. 8 minutes d'essais et 8 minutes de qualifications, une course de 12 tours en Sodi RT10 390cc, puis on monte en puissance : une dernière course de 10 minutes en RX250 Rotax. Pas d'élimination, tout le monde roule jusqu'au bout.",
            "Et pour le vainqueur, un prix qui ne se gagne nulle part ailleurs : un baptême à bord d'une voiture Vortex. Rendez-vous à 14h, ouvert dès 15 ans.",
@@ -112,8 +112,8 @@ export const RACES: Operation[] = [
     accent: "race",
     summary: "Une journée rien que pour les 8-14 ans en Kart Enfant : chronos, manches et podium.",
     details: [
-      "Le dimanche, la piste appartient à la relève : une journée rien qu'aux enfants, avec essais, grille de départ, drapeau à damier et podium — comme les grands, chrono Apex Timing compris.",
-      "Trois manches de 8 minutes en Kart Enfant 160cc — pas d'endurance, du rythme et des départs. Rendez-vous à 14h, casque fourni, baskets obligatoires.",
+      "Le dimanche, la piste appartient à la relève : une journée rien qu'aux enfants, avec essais, grille de départ, drapeau à damier et podium, comme les grands, chrono Apex Timing compris.",
+      "Trois manches de 8 minutes en Kart Enfant 160cc : pas d'endurance, du rythme et des départs. Rendez-vous à 14h, casque fourni, baskets obligatoires.",
       "Ouvert de 8 à 14 ans, à partir de 1,40 m : c'est la taille qui permet d'atteindre les pédales du Kart Enfant en toute sécurité.",
     ],
     facts: [
@@ -223,7 +223,7 @@ export const DEALS: Operation[] = [
     ],
     price: "49€",
     priceValue: 49,
-    priceNote: "au lieu de 76€ — coaching offert",
+    priceNote: "au lieu de 76€, coaching offert",
     reservation: true,
   },
   {
@@ -309,7 +309,7 @@ export const AGENDA: AgendaItem[] = [
     date: "2026-10-31",
     label: "Nocturne Halloween",
     status: "confirme",
-    note: "Ouvert de 14 h à minuit — sessions sans réservation",
+    note: "Ouvert de 14 h à minuit, sessions sans réservation",
   },
   {
     date: "2026-11-08",

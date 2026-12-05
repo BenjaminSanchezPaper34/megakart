@@ -11,7 +11,7 @@ import SectionHeader from "@/components/system/SectionHeader";
 import EmojiList from "@/components/system/EmojiList";
 
 export const metadata: Metadata = {
-  title: "La piste — 1000 m homologués FFSA à Vias",
+  title: "La piste : 1000 m homologués FFSA à Vias",
   description:
     "1000 m de long, 8,5 m de large, protections Tecpro comme en F1, chronométrage Apex Timing : découvrez le circuit outdoor MegaKart à Vias-plage, homologué FFSA depuis 2012 pour la compétition.",
   alternates: { canonical: "/la-piste" },

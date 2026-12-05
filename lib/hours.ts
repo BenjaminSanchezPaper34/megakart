@@ -89,7 +89,7 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
       open: false,
       season: "winter",
       label: "Fermeture annuelle",
-      detail: "Fermé en janvier et février — réouverture le 1er mars.",
+      detail: "Fermé en janvier et février, réouverture le 1er mars.",
     };
   }
 

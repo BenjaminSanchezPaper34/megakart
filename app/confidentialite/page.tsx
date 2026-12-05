@@ -43,7 +43,7 @@ export default function ConfidentialitePage() {
               <li>
                 · Deux sortes de formulaires : l&rsquo;inscription aux courses et la
                 demande d&rsquo;événement privé. Ce que vous y saisissez part par e-mail
-                au circuit, pour traiter votre inscription ou votre demande — et rien d&rsquo;autre. Le reste du
+                au circuit, pour traiter votre inscription ou votre demande, et rien d&rsquo;autre. Le reste du
                 contact se fait par téléphone ou par e-mail.
               </li>
               <li>
@@ -61,7 +61,7 @@ export default function ConfidentialitePage() {
             <p>
               {SITE.legalName}, {SITE.company.form} au capital de{" "}
               {SITE.company.capital} ({SITE.company.siren} R.C.S.{" "}
-              {SITE.company.rcs}) — siège social : {SITE.company.headOffice},
+              {SITE.company.rcs}), siège social : {SITE.company.headOffice},
               France. Téléphone : {SITE.phone}. E-mail : {SITE.email}.
             </p>
           </div>
@@ -118,8 +118,8 @@ export default function ConfidentialitePage() {
                 d&rsquo;inscription à la Journée des enfants
               </Link>{" "}
               recueille, pour chaque enfant, le prénom, le nom, la date de
-              naissance et la taille — uniquement pour vérifier les conditions
-              d&rsquo;accès à la course (8 à 14 ans, 1,40 m) — ainsi que le nom, le
+              naissance et la taille, uniquement pour vérifier les conditions
+              d&rsquo;accès à la course (8 à 14 ans, 1,40 m), ainsi que le nom, le
               téléphone et l&rsquo;e-mail du parent, qui déclare être le responsable
               légal. Le formulaire{" "}
               <Link href="/inscription/plein-gaz" className="link-under text-chalk">
@@ -144,7 +144,7 @@ export default function ConfidentialitePage() {
               anniversaire ou le nom de l&rsquo;entreprise, le nom, le téléphone et
               l&rsquo;e-mail de la personne qui écrit, et la description du projet. Les données d&rsquo;un mineur ne sont jamais utilisées à une
               autre fin que l&rsquo;organisation de la course à laquelle il est inscrit. Ces données servent uniquement à enregistrer votre
-              équipe et à vous recontacter pour confirmer la place — base légale :
+              équipe et à vous recontacter pour confirmer la place ; base légale :
               les mesures précontractuelles que vous demandez.
             </p>
             <p className="mt-2">
@@ -165,7 +165,7 @@ export default function ConfidentialitePage() {
               échéant), votre e-mail et les courses qui vous intéressent sont enregistrés dans notre liste de
               contacts, hébergée chez Resend (Union européenne). Le circuit vous écrit
               alors, de temps en temps, pour annoncer les prochaines éditions des
-              courses MegaKart — base légale : notre intérêt légitime à informer nos
+              courses MegaKart ; base légale : notre intérêt légitime à informer nos
               participants de courses comparables (article L.34-5 du Code des
               postes et des communications électroniques), ou votre consentement
               quand vous vous inscrivez depuis l&rsquo;accueil. Chaque message contient un
@@ -196,7 +196,7 @@ export default function ConfidentialitePage() {
               Sont comptés : les pages vues, la page d&rsquo;origine, le type
               d&rsquo;appareil et le pays, ainsi que quelques actions utiles
               au circuit (clic sur le numéro de téléphone, sur l&rsquo;adresse
-              e-mail, sur l&rsquo;itinéraire, sur nos réseaux sociaux) —
+              e-mail, sur l&rsquo;itinéraire, sur nos réseaux sociaux),
               toujours sous forme de compteurs, jamais rattachés à une
               personne. Aucune de ces données n&rsquo;est revendue ni utilisée
               à des fins publicitaires. Étant dépourvue de cookie et de

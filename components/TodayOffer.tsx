@@ -66,7 +66,7 @@ function highlightFor(d: CalendarDay): Highlight | null {
       title: "Pack Découverte",
       short: "49€ au lieu de 76€, coaching offert",
       detail:
-        "3 sessions de 8 min — 390cc, 390cc puis RX250 — avec coaching privé offert par un moniteur.",
+        "3 sessions de 8 min (390cc, 390cc puis RX250) avec coaching privé offert par un moniteur.",
       tone: "bg-chalk text-asphalt",
       cta: "Tout savoir sur le pack",
     };

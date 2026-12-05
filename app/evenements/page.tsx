@@ -60,7 +60,7 @@ const EVENTS = [
     kicker: "Le grand jour",
     title: "Anniversaires",
     text: [
-      "Un anniversaire chez MegaKart, c'est une vraie course à son nom : grille de départ, chrono sur l'écran géant, podium — et des copains qui en parlent encore à la rentrée.",
+      "Un anniversaire chez MegaKart, c'est une vraie course à son nom : grille de départ, chrono sur l'écran géant, podium, et des copains qui en parlent encore à la rentrée.",
       "Briefing pilotes, casques fournis, et chacun son kart adapté à son âge, du Baby Kart électrique au 160cc junior. Sprint ou endurance, le chrono Apex Timing s'affiche en direct sur l'écran géant, puis podium et remise de prix pour la star du jour.",
       "La terrasse ombragée et les tables de pique-nique accueillent le gâteau et les parents. Dès 7 participants, sur réservation.",
     ],
@@ -80,7 +80,7 @@ const EVENTS = [
     kicker: "Avant le grand oui",
     title: "EVG & EVJF",
     text: [
-      "Enterrez une vie de célibataire à pleine vitesse : défis d'équipe, course d'endurance sur mesure, remise de prix — et un futur marié ou une future mariée qu'on attend au tournant, littéralement.",
+      "Enterrez une vie de célibataire à pleine vitesse : défis d'équipe, course d'endurance sur mesure, remise de prix, et un futur marié ou une future mariée qu'on attend au tournant, littéralement.",
       "Le format se construit avec vous : sprint, endurance, grille inversée… Sur réservation, dès 7 personnes.",
     ],
     emoji: "🥂",
@@ -97,7 +97,7 @@ const EVENTS = [
     kicker: "Team building",
     title: "Entreprises & CE",
     text: [
-      "Une activité originale pour créer du lien : sur la piste, l'organigramme disparaît — il ne reste que le chrono. Challenges ludiques pensés pour renforcer l'esprit d'équipe et les moments conviviaux.",
+      "Une activité originale pour créer du lien : sur la piste, l'organigramme disparaît, il ne reste que le chrono. Challenges ludiques pensés pour renforcer l'esprit d'équipe et les moments conviviaux.",
       "Séminaires, sorties CE, fins de projet : on construit le format avec vous, du groupe d'une dizaine de personnes à la privatisation complète du circuit pour une soixantaine de participants.",
     ],
     emoji: "🏆",

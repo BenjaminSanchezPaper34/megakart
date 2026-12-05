@@ -57,7 +57,7 @@ export default function ReelsRow({ grid = false, limit }: { grid?: boolean; limi
               loop
               playsInline
               preload="none"
-              aria-label={`${r.label} — lecture au survol ou au toucher`}
+              aria-label={`${r.label} : lecture au survol ou au toucher`}
               className="aspect-[9/16] w-full cursor-pointer object-cover"
               onMouseEnter={(e) => play(e.currentTarget)}
               onMouseLeave={(e) => stop(e.currentTarget)}

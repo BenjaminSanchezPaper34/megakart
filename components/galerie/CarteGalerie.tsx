@@ -13,7 +13,7 @@ export default function CarteGalerie({ g }: { g: Galerie }) {
     >
       <Image
         src={g.couverture}
-        alt={`${g.kicker} chez MegaKart — ${g.titre}`}
+        alt={`${g.kicker} chez MegaKart : ${g.titre}`}
         fill
         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"
         className="object-cover transition-transform duration-700 group-hover:scale-105"
