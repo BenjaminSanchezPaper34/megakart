@@ -54,9 +54,9 @@ export const GALERIES: EtapeGalerie[] = [
     slug: "megakart-100-tours-decembre",
     count: 61,
     vignettes: [
+      { src: `${R2}/megakart-100-tours-decembre/thumb/A7502781-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1365 },
       { src: `${R2}/megakart-100-tours-decembre/thumb/A7502651-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1638 },
       { src: `${R2}/megakart-100-tours-decembre/thumb/A7502779-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1365 },
-      { src: `${R2}/megakart-100-tours-decembre/thumb/DJI_20261206120603_0092_D-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1536 },
     ],
   },
   {
