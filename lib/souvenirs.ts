@@ -47,6 +47,20 @@ const R2 = "https://pub-054d5e4ec36144bea38e07a1452fe2b0.r2.dev/galeries";
 export const GALERIES: EtapeGalerie[] = [
   {
     kind: "galerie",
+    date: "2026-12-06",
+    kicker: "Les 100 Tours",
+    title: "Cent tours, l'édition d'hiver",
+    text: "L'endurance par équipes du 6 décembre : relais, dépassements et podium sur le 1000 m de Vias-plage.",
+    slug: "megakart-100-tours-decembre",
+    count: 61,
+    vignettes: [
+      { src: `${R2}/megakart-100-tours-decembre/thumb/A7502651-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1638 },
+      { src: `${R2}/megakart-100-tours-decembre/thumb/A7502779-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1365 },
+      { src: `${R2}/megakart-100-tours-decembre/thumb/DJI_20261206120603_0092_D-DxO_DeepPRIME%20XD3.jpg`, width: 2048, height: 1536 },
+    ],
+  },
+  {
+    kind: "galerie",
     date: "2026-10-11",
     kicker: "Course Enfants",
     title: "La relève sur la grille",

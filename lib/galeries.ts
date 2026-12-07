@@ -20,6 +20,12 @@ const DIR = join(process.cwd(), "content", "galeries");
 
 /** Présentation côté MegaKart : adresse courte, étiquette, accroche. */
 const META: Record<string, { path: string; kicker: string; title: string; text: string }> = {
+  "megakart-100-tours-decembre": {
+    path: "100-tours-decembre-2026",
+    kicker: "Les 100 Tours",
+    title: "Cent tours, l'édition d'hiver",
+    text: "L'endurance par équipes du 6 décembre : relais, dépassements et podium sur le 1000 m de Vias-plage.",
+  },
   "megakart-100-tours": {
     path: "100-tours-octobre-2026",
     kicker: "Les 100 Tours",
