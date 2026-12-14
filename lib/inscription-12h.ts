@@ -35,9 +35,10 @@ export const DOUZE_H = {
    *  20/11 (Benjamin) : équipe d'Hugo Sebbane, inscrite auprès de Lucas → 13 ;
    *  29/11 (Emma, WhatsApp) : recompte 6 équipes Vortex + 6 MegaKart → 12 ;
    *  30/11 (Emma) : nouvelle équipe confirmée → 13 ;
-   *  05/12 (Emma, WhatsApp) : recompte 4 équipes Vortex + 5 sûres MegaKart → 9.
+   *  05/12 (Emma, WhatsApp) : recompte 4 équipes Vortex + 5 sûres MegaKart → 9 ;
+   *  12/12 (Lucas, WhatsApp) : équipe du papa de Hugo → 10.
    *  À mettre à jour au fil des inscriptions. */
-  placesPrises: 9,
+  placesPrises: 10,
   /** Accompagnant : 40 € par personne (repas du midi et du soir, boissons, espace chauffé sur bracelet). Fiche Vortex 04/12. */
   repasAccompagnant: 40 as number | null,
   karts: "Sodi RT10 390cc",
