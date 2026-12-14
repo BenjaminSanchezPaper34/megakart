@@ -7,12 +7,22 @@ import UpcomingRaces from "./UpcomingRaces";
  * même titre, même rangée de cartes (UpcomingRaces), mêmes flèches.
  * `lienAgenda` : le bouton « Voir tout l'agenda », inutile sur l'agenda lui-même.
  */
+/** Saison du titre, prise à la date de génération de la page (Benjamin, 14/12 : « automne » ne va plus en décembre).
+ *  Mois civils : déc.–fév. hiver, mars–mai printemps, juin–août été, sept.–nov. automne. */
+function saison(d = new Date()) {
+  const m = d.getMonth();
+  if (m === 11 || m <= 1) return "Cet hiver";
+  if (m <= 4) return "Ce printemps";
+  if (m <= 7) return "Cet été";
+  return "Cet automne";
+}
+
 export default function CoursesAVenir({ lienAgenda = true, id }: { lienAgenda?: boolean; id?: string }) {
   return (
     <section id={id} className="scroll-mt-24 bg-asphalt-2 py-(--section-y)">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <h2 className="display text-[clamp(3rem,9vw,7.5rem)] text-chalk">
-          Cet automne,
+          {saison()},
           <br />
           <span className="text-race">on court.</span>
         </h2>

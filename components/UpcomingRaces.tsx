@@ -39,7 +39,11 @@ function daysUntil(iso: string, today: string) {
   return Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y2, m2 - 1, d2)) / 86_400_000);
 }
 
-function Carte({ item, today, first }: { item: AgendaItem; today: string | null; first: boolean }) {
+/** Courses passées gardées en fin de rangée, grisées et sans lien (Benjamin, 14/12) : la bande ne
+ *  reste pas vide quand il ne reste qu'une date à venir. Les plus récentes d'abord. */
+const PASSEES_MAX = 3;
+
+function Carte({ item, today, first, passee = false }: { item: AgendaItem; today: string | null; first: boolean; passee?: boolean }) {
   const op = item.op ? getOperation(item.op) : undefined;
   const soiree = !op && item.label ? SOIREES[item.label] : undefined;
   const date = formatDate(item.date);
@@ -68,10 +72,20 @@ function Carte({ item, today, first }: { item: AgendaItem; today: string | null;
 
   return (
     <div className="relative flex snap-start">
-      <article className="race-event-card flex w-full flex-col overflow-hidden border border-chalk/15 bg-asphalt">
-        <Link href={page} aria-label={`${item.label} : ${date.day} ${date.monthFull}`} className="relative block aspect-[4/5] w-full shrink-0 bg-asphalt-3">
-          <Image src={poster?.src ?? photo} alt={alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw" className="object-cover" />
-        </Link>
+      <article
+        className={`race-event-card flex w-full flex-col overflow-hidden border border-chalk/15 bg-asphalt ${passee ? "opacity-55 grayscale" : ""}`}
+        aria-label={passee ? `${item.label} : course terminée` : undefined}
+      >
+        {passee ? (
+          // Course terminée : même carte, sans aucun lien.
+          <div className="relative block aspect-[4/5] w-full shrink-0 bg-asphalt-3">
+            <Image src={poster?.src ?? photo} alt={alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw" className="object-cover" />
+          </div>
+        ) : (
+          <Link href={page} aria-label={`${item.label} : ${date.day} ${date.monthFull}`} className="relative block aspect-[4/5] w-full shrink-0 bg-asphalt-3">
+            <Image src={poster?.src ?? photo} alt={alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw" className="object-cover" />
+          </Link>
+        )}
 
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
           <div className="flex items-stretch gap-3">
@@ -85,9 +99,13 @@ function Carte({ item, today, first }: { item: AgendaItem; today: string | null;
             </time>
             <div className="min-w-0">
               <h3 className="display line-clamp-2 min-h-[2lh] text-2xl leading-tight text-chalk">
-                <Link href={page} className="hover:text-flag">
-                  {item.label ?? op?.name}
-                </Link>
+                {passee ? (
+                  item.label ?? op?.name
+                ) : (
+                  <Link href={page} className="hover:text-flag">
+                    {item.label ?? op?.name}
+                  </Link>
+                )}
               </h3>
               <p className="mt-0.5 line-clamp-1 text-sm leading-snug text-chalk-60">{op?.kicker ?? soiree?.kicker}</p>
             </div>
@@ -110,7 +128,7 @@ function Carte({ item, today, first }: { item: AgendaItem; today: string | null;
           <div className="mt-4 border-t border-chalk/15 pt-4">
             <p className="display text-2xl leading-none text-chalk">{op?.price ?? soiree?.pied ?? "Tarif à venir"}</p>
             {op?.priceNote && <p className="mt-1 text-sm leading-snug text-chalk-60">{op.priceNote}</p>}
-            {item.badge && !complet && (
+            {item.badge && !complet && !passee && (
               <p className="mt-2 text-sm font-semibold leading-snug text-race">
                 {item.badge.charAt(0).toUpperCase() + item.badge.slice(1)}
               </p>
@@ -118,7 +136,9 @@ function Carte({ item, today, first }: { item: AgendaItem; today: string | null;
           </div>
 
           <div className="mt-auto pt-5">
-            {soiree ? (
+            {passee ? (
+              <span className="btn btn-ghost w-full cursor-default justify-center">Terminé</span>
+            ) : soiree ? (
               <Link href="/agenda" className="btn btn-ghost w-full justify-center">
                 Voir l&rsquo;agenda
               </Link>
@@ -144,7 +164,13 @@ export default function UpcomingRaces() {
   }, []);
 
   const items = (today ? ITEMS.filter((a) => a.date >= today) : ITEMS).sort((a, b) => a.date.localeCompare(b.date));
-  if (items.length === 0) return null;
+  // Les dernières courses passées, grisées en fin de rangée (seulement une fois la date connue).
+  const passees = today
+    ? ITEMS.filter((a) => a.date < today)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, PASSEES_MAX)
+    : [];
+  if (items.length === 0 && passees.length === 0) return null;
 
   return (
     <div
@@ -156,6 +182,9 @@ export default function UpcomingRaces() {
     >
       {items.map((item, i) => (
         <Carte key={item.date + (item.op ?? item.label)} item={item} today={today} first={i === 0} />
+      ))}
+      {passees.map((item) => (
+        <Carte key={"passee-" + item.date + (item.op ?? item.label)} item={item} today={today} first={false} passee />
       ))}
     </div>
   );
