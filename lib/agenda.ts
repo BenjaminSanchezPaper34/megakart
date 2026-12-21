@@ -172,7 +172,7 @@ export const DEALS: Operation[] = [
     summary: "Un tarif unique, du roulage à volonté toute la journée.",
     details: [
       "Chaque mercredi hors vacances scolaires, jusqu'en décembre, on ne compte plus les sessions : un seul tarif, et vous roulez à volonté selon les conditions de l'opération.",
-      "Pendant les vacances de la Toussaint et de Noël, c'est l'offre 2 tickets = 1 offert qui prend le relais, tous les jours.",
+      "Pendant les vacances scolaires, d'autres offres prennent le relais.",
     ],
     facts: [
       "29€ en kart enfant",
@@ -185,23 +185,25 @@ export const DEALS: Operation[] = [
     reservation: false,
   },
   {
-    slug: "2-plus-1",
-    kicker: "Pendant les fêtes",
-    name: "2 tickets = 1 offert",
-    nameLines: ["2 tickets", "= 1 offert"],
+    // Fin d'année (Roman et Lucas, 21/12) : remplace le 2 tickets = 1 offert des vacances de Noël.
+    slug: "tout-a-10",
+    kicker: "Pour finir l'année",
+    name: "Tout à 10 €",
+    nameLines: ["Tout", "à 10 €"],
     accent: "race",
-    summary: "Deux sessions achetées, la troisième offerte, de quoi s'entraîner.",
-    // Conditions calées sur le gabarit du mercredi : 2 paragraphes courts + 4 faits.
+    summary: "Quatre jours pour finir l'année : toutes les sessions à 10 €.",
     details: [
-      "Deux tickets achetés, le troisième offert : de quoi enchaîner les sessions et faire tomber le chrono, sans réservation.",
-      "Pendant les vacances de Noël, tous les jours du 27 au 31 décembre.",
+      "Quatre jours fous pour finir l'année : toutes les sessions sont à 10 €, sans réservation.",
+      "Du dimanche 27 au mercredi 30 décembre. Le circuit est ensuite fermé le 31 décembre et le 1er janvier.",
     ],
     facts: [
-      "Vacances de Noël",
-      "Du 27 au 31 décembre",
-      "Tous les jours, 14 h – 18 h",
+      "Les 27, 28, 29 et 30 décembre",
+      "De 14 h à 18 h",
       "Sans réservation",
     ],
+    price: "10 €",
+    priceValue: 10,
+    priceNote: "la session, du 27 au 30 décembre",
     reservation: false,
   },
   {
@@ -213,7 +215,7 @@ export const DEALS: Operation[] = [
     summary: "3 sessions + coaching privé par un moniteur : la progression 390cc → RX250.",
     details: [
       "Trois sessions de 8 min et, entre chacune, un moniteur qui vous coache en privé : trajectoires, freinage, points de corde, chronos Apex à l'appui.",
-      "Les dimanches hors vacances scolaires, jusqu'en décembre. Pendant les vacances, l'offre 2 tickets = 1 offert prend le relais.",
+      "Les dimanches hors vacances scolaires, jusqu'en décembre. Pendant les vacances, d'autres offres prennent le relais.",
     ],
     facts: [
       "2 sessions en 390cc",
@@ -295,11 +297,16 @@ export type AgendaItem = {
 export const AGENDA: AgendaItem[] = [
   {
     date: "2026-09-17",
-    endDate: "2026-12-31",
-    op: "2-plus-1",
+    endDate: "2026-12-20", // terminée : remplacée par le « tout à 10 € »
     label: "2 tickets = 1 offert",
     status: "confirme",
-    note: "Tous les jours du 27 au 31 décembre",
+  },
+  {
+    date: "2026-12-27",
+    endDate: "2026-12-30",
+    op: "tout-a-10",
+    label: "Tout à 10 €",
+    status: "confirme",
   },
   { date: "2026-10-11", op: "course-enfant", label: "Course Enfants", status: "confirme" },
   // Reportée du 4 au 18 octobre (client, 15/09/2026) — donc pendant les
@@ -454,7 +461,8 @@ export type CalendarDay = {
   hours?: string;
   vacances: boolean;
   aVolonte: boolean;
-  promo: boolean;
+  /** Nom de l'offre datée du jour (« Tout à 10 € »), s'il y en a une. */
+  promo?: string;
   ferie?: string;
   event?: { label: string; op?: string; toConfirm: boolean; full: boolean; note?: string };
   /** Pack Découverte (coaching) proposé ce jour — tous les dimanches jusqu'en décembre. */
@@ -487,9 +495,8 @@ export function buildCalendar(): CalendarMonth[] {
       },
     ])
   );
-  const promoRanges = AGENDA.filter((a) => a.endDate).map(
-    (a) => [a.date, a.endDate!] as [string, string]
-  );
+  const promoDu = (iso: string) =>
+    AGENDA.find((a) => a.endDate && inRange(iso, [a.date, a.endDate]))?.label;
 
   return [9, 10, 11, 12, 1].map((month) => {
     const year = month === 1 ? 2027 : 2026;
@@ -517,11 +524,12 @@ export function buildCalendar(): CalendarMonth[] {
           SHOW_PROMOS &&
           open &&
           !event &&
-          promoRanges.some((r) => inRange(iso, r)) &&
-          (vacances || weekdayIdx === 3 || weekdayIdx === 4),
+          (vacances || weekdayIdx === 3 || weekdayIdx === 4)
+            ? promoDu(iso)
+            : undefined,
         ferie: FERIES[iso],
         event,
-        // Le dimanche, hors vacances scolaires : pendant les vacances, c'est le 2+1 qui court.
+        // Le dimanche, hors vacances scolaires : pendant les vacances, l'offre des vacances prend le relais.
         packDecouverte:
           weekdayIdx === 6 && !vacances && iso >= PACK_FROM && iso <= PACK_TO,
       });

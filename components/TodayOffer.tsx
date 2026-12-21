@@ -43,7 +43,7 @@ function highlightFor(d: CalendarDay): Highlight | null {
       slug: "calendrier",
       title: d.event.label,
       short: d.event.note ?? "Soirée spéciale",
-      detail: `${d.event.note ?? ""}.${d.promo ? " Et toujours 2 tickets = 1 offert." : ""}`,
+      detail: `${d.event.note ?? ""}.${d.promo ? ` Et toujours : ${d.promo}.` : ""}`,
       // Orange citrouille : couleur d'un soir, hors palette comme le bleu du 2+1.
       tone: "bg-[#f26b1d] text-white",
       cta: "Voir l'agenda",
@@ -73,10 +73,10 @@ function highlightFor(d: CalendarDay): Highlight | null {
   }
   if (d.promo) {
     return {
-      slug: "2-plus-1",
-      title: "2 tickets = 1 offert",
-      short: "La 3e session offerte",
-      detail: "Deux sessions achetées, la troisième offerte. Sans réservation, il suffit de passer.",
+      slug: "tout-a-10",
+      title: "Tout à 10 €",
+      short: "Toutes les sessions, du 27 au 30/12",
+      detail: "Quatre jours pour finir l'année : toutes les sessions à 10 €, de 14 h à 18 h. Sans réservation, il suffit de passer.",
       tone: "bg-[#2e7cf6] text-white",
       cta: "Les dates de l'offre",
     };

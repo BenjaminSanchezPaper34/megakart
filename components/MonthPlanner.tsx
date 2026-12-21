@@ -126,7 +126,7 @@ function MonthGrid({
                 )}
                 {d.aVolonte && <span>À volonté</span>}
                 {d.packDecouverte && <span>{d.event ? "+ " : ""}Pack Découverte</span>}
-                {d.promo && !d.event && !d.aVolonte && <span>2 tickets = 1 offert</span>}
+                {d.promo && !d.event && !d.aVolonte && <span>{d.promo}</span>}
                 {d.ferie && <span className="font-normal opacity-80">Férié</span>}
               </span>
               {/* Horaires : compacts sur mobile (la case porte la couleur de l'offre) */}
@@ -261,7 +261,7 @@ export default function MonthPlanner() {
         <li><Tag large kind="course">Course</Tag></li>
         <li><Tag large kind="volonte">À volonté</Tag></li>
         <li><Tag large kind="pack">Pack Découverte</Tag></li>
-        {SHOW_PROMOS && <li><Tag large kind="promo">2 tickets = 1 offert</Tag></li>}
+        {SHOW_PROMOS && <li><Tag large kind="promo">Tout à 10 €</Tag></li>}
       </ul>
 
       {/* Mobile : carrousel des mois, swipe gauche/droite */}
@@ -327,7 +327,7 @@ function dayHeader(d: CalendarDay): { skin: string; label: string } {
   if (d.event) return { skin: d.event.toConfirm ? "bg-race/45 text-white" : "bg-race text-white", label: "Jour de course" };
   if (d.aVolonte) return { skin: "bg-flag text-asphalt", label: "Mercredi à volonté" };
   if (d.packDecouverte) return { skin: "bg-chalk text-asphalt", label: "Pack Découverte" };
-  if (d.promo) return { skin: "bg-promo text-white", label: "2 tickets = 1 offert" };
+  if (d.promo) return { skin: "bg-promo text-white", label: d.promo };
   if (d.open) return { skin: "bg-emerald-500/[0.14] text-chalk", label: "Circuit ouvert" };
   return { skin: "bg-asphalt-3 text-chalk-60", label: "Circuit fermé" };
 }
@@ -436,7 +436,7 @@ function DayDetail({
         </>
       ),
     });
-  if (d.promo) facts.push({ key: "promo", emoji: "🎁", text: <strong>2 tickets achetés = 1 offert</strong> });
+  if (d.promo) facts.push({ key: "promo", emoji: "🎁", text: <strong>{d.promo}</strong> });
   if (d.open && !d.event) facts.push({ key: "libre", emoji: "🏁", text: "Sessions sans réservation, venez directement." });
   // Compléments, selon le jour, jusqu'à 3 colonnes.
   const complements: { key: string; emoji: string; text: ReactNode }[] = d.open

@@ -5,12 +5,12 @@ import DealCard from "./DealCard";
 import SectionHeader from "./SectionHeader";
 
 /* Les promos datées attendent le feu vert du client (voir SHOW_PROMOS). */
-const VISIBLE_DEALS = DEALS.filter((d) => SHOW_PROMOS || d.slug !== "2-plus-1");
+const VISIBLE_DEALS = DEALS.filter((d) => SHOW_PROMOS || d.slug !== "tout-a-10");
 
 /**
  * Section « Les bons plans » — identique sur l'accueil et l'agenda (validée sur
  * l'agenda le 15/10) : cartes aux couleurs du calendrier (mercredi jaune,
- * 2+1 bleu, dimanche blanc) + tarif étudiant en rouge (21/11), chacune avec « Les conditions » dépliables.
+ * tout à 10 € bleu, dimanche blanc) + tarif étudiant en rouge (21/11), chacune avec « Les conditions » dépliables.
  */
 export default function BonsPlans() {
   return (

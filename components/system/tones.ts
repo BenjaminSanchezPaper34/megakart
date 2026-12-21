@@ -2,11 +2,11 @@ import type { Operation } from "@/lib/agenda";
 
 /**
  * Couleurs des bons plans, alignées sur le calendrier de l'agenda :
- * mercredi à volonté = jaune, 2 tickets = 1 offert = bleu, dimanche = blanc,
+ * mercredi à volonté = jaune, tout à 10 € = bleu, dimanche = blanc,
  * tarif étudiant = rose violet (offre permanente, hors calendrier).
  */
 export function dealSkin(deal: Operation) {
-  if (deal.slug === "2-plus-1")
+  if (deal.slug === "tout-a-10")
     return { card: "bg-promo text-white", soft: "text-white/80", rule: "border-white/30", label: "bg-white text-promo" };
   if (deal.slug === "etudiant")
     return { card: "bg-student text-white", soft: "text-white/80", rule: "border-white/30", label: "bg-white text-student" };
