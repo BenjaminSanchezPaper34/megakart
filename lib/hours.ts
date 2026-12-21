@@ -19,7 +19,7 @@ export type OpenStatus = {
  *    14 h – 18 h (Chantal, vu avec Lucas, groupe WhatsApp du 05/11, annule
  *    le « mercredi → dimanche, 13 h – 18 h » du 27/10).
  *  - fêtes 2026 (Chantal, groupe WhatsApp du 20/12) : fermé du 21 au 26/12,
- *    ouvert tous les jours du 27/12 au 3/01 inclus, 14 h – 18 h ; la fermeture
+ *    ouvert du 27/12 au 3/01 sauf 31/12 et 1/01, 14 h – 18 h ; la fermeture
  *    annuelle commence donc le 4/01/2027.
  */
 const SUMMER_DETAIL = "En saison : tous les jours, 10 h – minuit trente, non-stop.";
@@ -33,18 +33,32 @@ const EXCEPTIONS: Record<string, { opens: number; closes: number; label: string 
  * Forme d'une entrée : "2026-11-04": { titre, detail, en: { label, detail } } (dernier usage : pluie du 4/11).
  */
 const FERMETURES: Record<string, { titre: string; detail: string; en: { label: string; detail: string } }> = Object.fromEntries(
-  // Semaine de Noël 2026
-  ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"].map((iso) => [
-    iso,
-    {
-      titre: "Fermé cette semaine",
-      detail: "Réouverture dimanche 27 décembre, puis tous les jours jusqu'au 3 janvier inclus, 14 h – 18 h.",
-      en: {
-        label: "Closed this week",
-        detail: "Reopening Sunday 27 December, then every day until 3 January included, 2 pm – 6 pm.",
+  // Fêtes 2026 : semaine de Noël, puis 31/12 et 1/01
+  [
+    ...["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"].map((iso) => [
+      iso,
+      {
+        titre: "Fermé cette semaine",
+        detail: "Réouverture dimanche 27 décembre, tous les jours jusqu'au 30, 14 h – 18 h.",
+        en: {
+          label: "Closed this week",
+          detail: "Reopening Sunday 27 December, every day until the 30th, 2 pm – 6 pm.",
+        },
       },
-    },
-  ]),
+    ] as const),
+    // Réveillon et jour de l'an (Roman, 21/12)
+    ...["2026-12-31", "2027-01-01"].map((iso) => [
+      iso,
+      {
+        titre: "Fermé aujourd'hui",
+        detail: "Fermé le 31 décembre et le 1er janvier. Réouverture samedi 2 janvier, 14 h – 18 h.",
+        en: {
+          label: "Closed today",
+          detail: "Closed on 31 December and 1 January. Reopening Saturday 2 January, 2 pm – 6 pm.",
+        },
+      },
+    ] as const),
+  ],
 );
 
 export function fermetureDu(iso: string) {
@@ -55,10 +69,14 @@ const OFFSEASON_DETAIL = "Hors saison : tous les jours, 14 h – 19 h.";
 
 /** Régime d'hiver, du 2/11/2026 au 3/01/2027 (fêtes comprises, voir FETES). */
 const HIVER: [string, string] = ["2026-11-02", "2027-01-03"];
-/** Fêtes : ouvert tous les jours, 14 h – 18 h. */
+/** Fêtes : ouvert tous les jours, 14 h – 18 h, sauf les 31/12 et 1/01 (voir FERMETURES). */
 const FETES: [string, string] = ["2026-12-27", "2027-01-03"];
-const FETES_DETAIL = "Tous les jours jusqu'au 3 janvier inclus, 14 h – 18 h.";
-const FETES_DETAIL_EN = "Every day until 3 January included, 2 pm – 6 pm.";
+const REPRISE_JANVIER = "2027-01-02";
+const DERNIER_JOUR_2026 = "2026-12-30";
+const FETES_DETAIL = "Tous les jours jusqu'au 30 décembre, puis les 2 et 3 janvier, 14 h – 18 h.";
+const FETES_DETAIL_EN = "Every day until 30 December, then 2 and 3 January, 2 pm – 6 pm.";
+const JANVIER_DETAIL = "Samedi 2 et dimanche 3 janvier, 14 h – 18 h.";
+const JANVIER_DETAIL_EN = "Saturday 2 and Sunday 3 January, 2 pm – 6 pm.";
 /** Fermeture annuelle de l'hiver 2027 (bornes ISO, réouverture le 1er mars). */
 const FERMETURE_ANNUELLE: [string, string] = ["2027-01-04", "2027-02-28"];
 const HIVER_DETAIL = "Mercredi, samedi et dimanche, 14 h – 18 h.";
@@ -150,11 +168,11 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
           ? `Ouvre à ${opens} h`
           : dernierSoir
             ? "Fermeture annuelle"
-            : `Fermé · ouvre demain ${opens} h`,
-      detail: dernierSoir ? "Réouverture le 1er mars." : FETES_DETAIL,
+            : `Fermé · ouvre ${iso === DERNIER_JOUR_2026 ? "samedi" : "demain"} ${opens} h`,
+      detail: dernierSoir ? "Réouverture le 1er mars." : iso >= REPRISE_JANVIER ? JANVIER_DETAIL : FETES_DETAIL,
       en: {
         label: open ? "Open now" : h < opens ? "Opens at 2 pm" : dernierSoir ? "Closed for winter" : "Closed now",
-        detail: dernierSoir ? "Reopening on 1 March." : FETES_DETAIL_EN,
+        detail: dernierSoir ? "Reopening on 1 March." : iso >= REPRISE_JANVIER ? JANVIER_DETAIL_EN : FETES_DETAIL_EN,
       },
     };
   }

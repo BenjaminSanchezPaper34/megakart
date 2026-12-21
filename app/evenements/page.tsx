@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: "C'est possible toute l'année ?",
-    a: "Oui, sur réservation : le circuit est ouvert tous les jours de 10 h à minuit trente en saison estivale ; pour les fêtes, tous les jours du 27 décembre au 3 janvier de 14 h à 18 h (fermé du 21 au 26 décembre).",
+    a: "Oui, sur réservation : le circuit est ouvert tous les jours de 10 h à minuit trente en saison estivale ; pour les fêtes, du 27 au 30 décembre et les 2 et 3 janvier, de 14 h à 18 h (fermé du 21 au 26 décembre, le 31 et le 1er janvier).",
   },
   {
     q: "Faut-il un équipement particulier ?",

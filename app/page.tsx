@@ -348,8 +348,8 @@ export default function HomePage() {
                 <OpenBadge withDetail />
               </div>
               <p className="mt-4 text-base leading-relaxed text-chalk-60">
-                Fermé du 21 au 26 décembre, puis ouvert tous les jours du 27 décembre au
-                3 janvier inclus, de 14 h à 18 h. Jusqu&rsquo;à minuit trente en été.
+                Ouvert du 27 au 30 décembre, puis les 2 et 3 janvier, de 14 h à 18 h.
+                Fermé jusqu&rsquo;au 26 décembre, le 31 et le 1er janvier. Jusqu&rsquo;à minuit trente en été.
                 Fermeture annuelle du 4 janvier à fin février.
               </p>
             </div>

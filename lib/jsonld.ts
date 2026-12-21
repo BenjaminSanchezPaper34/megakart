@@ -80,7 +80,7 @@ export function localBusinessJsonLd() {
         validFrom: "2026-11-02",
         validThrough: "2026-12-20",
       },
-      // Fêtes : fermé du 21 au 26/12, ouvert tous les jours du 27/12 au 3/01 (Chantal, 20/12).
+      // Fêtes : fermé du 21 au 26/12, ouvert du 27/12 au 3/01 (Chantal, 20/12) sauf 31/12 et 1/01 (Roman, 21/12).
       {
         "@type": "OpeningHoursSpecification",
         opens: "00:00",
@@ -97,6 +97,13 @@ export function localBusinessJsonLd() {
         closes: "18:00",
         validFrom: "2026-12-27",
         validThrough: "2027-01-03",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        opens: "00:00",
+        closes: "00:00",
+        validFrom: "2026-12-31",
+        validThrough: "2027-01-01",
       },
       {
         "@type": "OpeningHoursSpecification",

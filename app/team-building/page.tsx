@@ -94,7 +94,7 @@ const DATA: FormuleData = {
     },
     {
       q: "C'est possible en semaine ?",
-      a: "Sur réservation, oui : en dehors des jours d'ouverture au public (tous les jours du 27 décembre au 3 janvier, de 14 h à 18 h), le circuit étudie chaque demande de groupe. Indiquez vos dates dans le formulaire.",
+      a: "Sur réservation, oui : en dehors des jours d'ouverture au public (du 27 au 30 décembre et les 2 et 3 janvier, de 14 h à 18 h), le circuit étudie chaque demande de groupe. Indiquez vos dates dans le formulaire.",
     },
     {
       q: "Comment demander un devis ?",

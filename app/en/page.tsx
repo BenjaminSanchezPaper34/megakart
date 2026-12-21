@@ -119,8 +119,8 @@ export default function EnglishPage() {
             <div className="mt-4"><OpenBadge withDetail en /></div>
             <p className="mt-4 text-base leading-relaxed text-chalk-60">
               Summer season: every day, 10 am to 12:30 am, non-stop.
-              Closed from 21 to 26 December, then open every day from 27 December
-              to 3 January included, 2 pm to 6 pm.
+              Open from 27 to 30 December, then 2 and 3 January, 2 pm to 6 pm.
+              Closed until 26 December, on 31 December and on 1 January.
               Closed from 4 January to the end of February.
             </p>
           </div>

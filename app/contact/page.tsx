@@ -72,8 +72,8 @@ export default function ContactPage() {
             <h2 className={INFO_TITLE}>Horaires</h2>
             <OpenBadge withDetail large />
             <p className={INFO_TEXT}>
-              Fermé du 21 au 26 décembre, puis ouvert tous les jours du 27 décembre
-              au 3 janvier inclus, de 14 h à 18 h.
+              Ouvert du 27 au 30 décembre, puis les 2 et 3 janvier, de 14 h à 18 h.
+              Fermé jusqu&rsquo;au 26 décembre, le 31 et le 1er janvier.
               Fermeture annuelle du 4 janvier à fin février.
             </p>
             <Link href="/agenda" className={INFO_LINK}>
