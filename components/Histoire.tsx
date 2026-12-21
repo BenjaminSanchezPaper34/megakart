@@ -6,12 +6,20 @@ import { JALONS, type Jalon } from "@/lib/histoire";
  * jalon, posée sur une ligne horizontale avec sa pastille. Swipe au doigt,
  * flèches (RowArrows, cible [data-histoire]) à la souris. Les photos d'archives,
  * quand elles seront scannées, s'affichent en tête de carte, angles arrondis.
+ * Même bande et mêmes cartes que les karts et les courses de l'accueil (21/12) :
+ * d'un bord à l'autre de l'écran, trois cartes calées sur la grille, la suivante
+ * dépasse ; carte en dégradé avec le tracé du circuit en filigrane.
  */
 export default function Histoire() {
   return (
     <ol
       data-histoire
-      className="bleed-row-mobile no-scrollbar mt-(--section-gap) grid auto-cols-[85%] grid-flow-col gap-5 overflow-x-auto pb-4 pt-2 snap-x snap-mandatory sm:auto-cols-[45%] lg:auto-cols-[31%]"
+      className="no-scrollbar mt-(--section-gap) grid auto-cols-[85%] grid-flow-col gap-5 overflow-x-auto pb-4 pt-2 snap-x snap-mandatory sm:auto-cols-[60%] md:auto-cols-[44%] lg:auto-cols-[calc((min(100vw-4rem,76rem)-2.5rem)/3)]"
+      style={{
+        marginInline: "calc(50% - 50vw)",
+        paddingInline: "var(--site-gutter)",
+        scrollPaddingInline: "var(--site-gutter)",
+      }}
     >
       {JALONS.map((jalon, i) => (
         <JalonCard key={jalon.year} jalon={jalon} last={i === JALONS.length - 1} />
@@ -38,9 +46,18 @@ function JalonCard({ jalon, last }: { jalon: Jalon; last: boolean }) {
         />
       </div>
 
-      <div className="card flex flex-1 flex-col p-6">
+      <article className="race-event-card relative flex flex-1 flex-col overflow-hidden border border-white/10 bg-gradient-to-br from-asphalt-2 via-asphalt-2 to-asphalt-3 p-5 sm:p-6">
+        {/* Filigrane : le tracé du circuit, comme sur les fiches karts. */}
+        <Image
+          src="/images/TRACECIRCUIT-MEGAKART.svg"
+          alt=""
+          aria-hidden="true"
+          width={161}
+          height={104}
+          className="pointer-events-none absolute -right-6 top-6 w-[60%] opacity-[0.06]"
+        />
         {photos.length > 0 && (
-          <div className={`mb-5 grid gap-3 ${photos.length > 1 ? "grid-cols-2" : ""}`}>
+          <div className={`relative mb-5 grid gap-3 ${photos.length > 1 ? "grid-cols-2" : ""}`}>
             {photos.map((photo) => (
               <figure key={photo.src}>
                 <div className="race-event-card relative aspect-[4/3] overflow-hidden bg-asphalt-3">
@@ -51,16 +68,15 @@ function JalonCard({ jalon, last }: { jalon: Jalon; last: boolean }) {
             ))}
           </div>
         )}
-        <p className={`display text-[clamp(2.4rem,5vw,3.6rem)] leading-none ${jalon.highlight ? "text-race" : "text-chalk"}`}>
-          {jalon.year}
-        </p>
-        <h3 className="display mt-2 text-2xl text-chalk">{jalon.title}</h3>
+        {/* L'année à la place du prix des fiches karts ; la pastille rouge de la frise suffit à marquer les temps forts. */}
+        <p className="display relative text-5xl leading-none text-chalk sm:text-6xl">{jalon.year}</p>
+        <h3 className="display relative mt-3 text-2xl text-chalk">{jalon.title}</h3>
         {jalon.text.map((p) => (
-          <p key={p} className="mt-3 text-base leading-relaxed text-chalk-60">
+          <p key={p} className="relative mt-3 text-base leading-relaxed text-chalk-60">
             {p}
           </p>
         ))}
-      </div>
+      </article>
     </li>
   );
 }

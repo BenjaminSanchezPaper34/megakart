@@ -29,7 +29,7 @@ export type Jalon = {
   /** Un à deux paragraphes. */
   text: string[];
   photos?: ArchivePhoto[];
-  /** Met le jalon en avant (année en rouge). */
+  /** Met le jalon en avant (pastille rouge sur la frise). */
   highlight?: boolean;
 };
 
