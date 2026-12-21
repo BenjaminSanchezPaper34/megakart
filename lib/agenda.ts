@@ -191,14 +191,16 @@ export const DEALS: Operation[] = [
     name: "Tout à 10 €",
     nameLines: ["Tout", "à 10 €"],
     accent: "race",
-    summary: "Quatre jours pour finir l'année : toutes les sessions à 10 €.",
+    summary: "Quatre jours pour finir l'année : la session à 10 €, hors 250 RX 30 cv.",
     details: [
-      "Quatre jours fous pour finir l'année : toutes les sessions sont à 10 €, sans réservation.",
+      "Quatre jours fous pour finir l'année : la session passe à 10 € sur le Kart Enfant, le Biplace, le 280cc, le 390cc et le 250 RX 16 cv. Le Baby Kart reste à 5 €, et le 250 RX 30 cv n'est pas concerné.",
       "Du dimanche 27 au mercredi 30 décembre. Le circuit est ensuite fermé le 31 décembre et le 1er janvier.",
     ],
     facts: [
       "Les 27, 28, 29 et 30 décembre",
       "De 14 h à 18 h",
+      "Baby Kart toujours à 5 €",
+      "Hors 250 RX 30 cv",
       "Sans réservation",
     ],
     price: "10 €",

@@ -436,7 +436,7 @@ function DayDetail({
         </>
       ),
     });
-  if (d.promo) facts.push({ key: "promo", emoji: "🎁", text: <strong>{d.promo}</strong> });
+  if (d.promo) facts.push({ key: "promo", emoji: "🎁", text: <><strong>{d.promo}</strong>{d.promo === "Tout à 10 €" && " la session, Baby Kart à 5 €, hors 250 RX 30 cv"}</> });
   if (d.open && !d.event) facts.push({ key: "libre", emoji: "🏁", text: "Sessions sans réservation, venez directement." });
   // Compléments, selon le jour, jusqu'à 3 colonnes.
   const complements: { key: string; emoji: string; text: ReactNode }[] = d.open
