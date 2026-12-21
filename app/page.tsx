@@ -12,6 +12,7 @@ import BonsPlans from "@/components/system/BonsPlans";
 import TrackMap from "@/components/TrackMap";
 import FleetCarousel from "@/components/FleetCarousel";
 import OpenBadge from "@/components/OpenBadge";
+import EnDirectInstagram from "@/components/EnDirectInstagram";
 import CoursesAVenir from "@/components/CoursesAVenir";
 import Newsletter from "@/components/Newsletter";
 import TodayOffer from "@/components/TodayOffer";
@@ -111,6 +112,9 @@ export default function HomePage() {
 
       {/* ========== AGENDA (temps forts de fin d'année) ========== */}
       <CoursesAVenir id="courses-accueil" />
+
+      {/* ========== INSTAGRAM (dernier post, dans la page) ========== */}
+      <EnDirectInstagram />
 
       {/* ========== NEWSLETTER (pas encore sa date ? on prévient) ========== */}
       <Newsletter />
