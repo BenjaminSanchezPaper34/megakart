@@ -187,17 +187,18 @@ export const DEALS: Operation[] = [
   {
     // Fin d'année (Roman et Lucas, 21/12) : remplace le 2 tickets = 1 offert des vacances de Noël.
     slug: "tout-a-10",
-    kicker: "Pour finir l'année",
+    kicker: "Pendant les fêtes",
     name: "Tout à 10 €",
     nameLines: ["Tout", "à 10 €"],
     accent: "race",
-    summary: "Quatre jours pour finir l'année : la session à 10 €, hors 250 RX 30 cv.",
+    summary: "Six jours pendant les fêtes : la session à 10 €, hors 250 RX 30 cv.",
     details: [
-      "Quatre jours fous pour finir l'année : la session passe à 10 € sur le Kart Enfant, le Biplace, le 280cc, le 390cc et le 250 RX 16 cv. Le Baby Kart reste à 5 €, et le 250 RX 30 cv n'est pas concerné.",
-      "Du dimanche 27 au mercredi 30 décembre. Le circuit est ensuite fermé le 31 décembre et le 1er janvier.",
+      "Six jours fous pendant les fêtes : la session passe à 10 € sur le Kart Enfant, le Biplace, le 280cc, le 390cc et le 250 RX 16 cv. Le Baby Kart reste à 5 €, et le 250 RX 30 cv n'est pas concerné.",
+      "Du dimanche 27 au mercredi 30 décembre, puis samedi 2 et dimanche 3 janvier. Le circuit est fermé le 31 décembre et le 1er janvier.",
     ],
     facts: [
-      "Les 27, 28, 29 et 30 décembre",
+      "Du 27 au 30 décembre",
+      "Les 2 et 3 janvier",
       "De 14 h à 18 h",
       "Baby Kart toujours à 5 €",
       "Hors 250 RX 30 cv",
@@ -205,7 +206,7 @@ export const DEALS: Operation[] = [
     ],
     price: "10 €",
     priceValue: 10,
-    priceNote: "la session, du 27 au 30 décembre",
+    priceNote: "la session, du 27 au 30/12 et les 2 et 3/01",
     reservation: false,
   },
   {
@@ -305,7 +306,7 @@ export const AGENDA: AgendaItem[] = [
   },
   {
     date: "2026-12-27",
-    endDate: "2026-12-30",
+    endDate: "2027-01-03", // jours fermés (31/12 et 1/01) exclus par lib/hours.ts
     op: "tout-a-10",
     label: "Tout à 10 €",
     status: "confirme",

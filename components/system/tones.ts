@@ -37,7 +37,7 @@ const RULES: [RegExp, string][] = [
   [/équipe|pilote/i, "👥"],
   [/sodi|kart|\dcc\b|rx250/i, "🏎️"],
   [/enfant|\bans\b|1,\d0 m/i, "🧒"],
-  [/jeudi|vendredi|dimanche|vacances|jours|décembre|octobre/i, "📅"],
+  [/jeudi|vendredi|dimanche|vacances|jours|décembre|janvier|octobre/i, "📅"],
   [/course|finale|manche|relais|tours/i, "🏁"],
   [/essai|qualif|min\b|minute|heure|chrono|apex|\d+h/i, "⏱️"],
 ];

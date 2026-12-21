@@ -67,7 +67,7 @@
   Inscription en ligne : https://megakart.fr/inscription/plein-gaz (1 à 4 pilotes par envoi, le circuit confirme la place)
 - Mercredi à volonté : tous les mercredis hors vacances scolaires, du 16 septembre à décembre,
   roulage à volonté, 29 € enfant, 59 € en 280cc, 69 € en 390cc (selon conditions)
-- Tout à 10 € : du 27 au 30 décembre 2026, la session à 10 € (Baby Kart à 5 €, 250 RX 30 cv non concerné), 14 h à 18 h, sans réservation
+- Tout à 10 € : du 27 au 30 décembre 2026 et les 2 et 3 janvier 2027, la session à 10 € (Baby Kart à 5 €, 250 RX 30 cv non concerné), 14 h à 18 h, sans réservation
 - Pack Découverte : les dimanches hors vacances scolaires, jusqu'en décembre, 3 sessions de 8 min
   (390cc, 390cc, RX250 16 CV) avec coaching privé offert par un moniteur, 49 € au lieu de 76 €
 - Réservation des courses et du Pack Découverte : par téléphone ou par e-mail ; les 100 Tours, la Journée des enfants et le Trophée Plein Gaz aussi en ligne
@@ -87,7 +87,7 @@
 - /inscription/course-enfant : page de la Journée des enfants, inscription d'un ou plusieurs enfants (8-14 ans), puis le détail
 - /inscription/plein-gaz : page du Trophée Plein Gaz, inscription d'un à quatre pilotes, puis le détail
 - /agenda : le programme de fin d'année 2026, courses (100 Tours, Trophée Plein Gaz,
-  courses enfants) et offres (mercredi à volonté, tout à 10 € du 27 au 30 décembre,
+  courses enfants) et offres (mercredi à volonté, tout à 10 € pendant les fêtes,
   Pack Découverte coaching), avec toutes les dates
 - /la-piste : caractéristiques techniques, sécurité, chrono, et la frise historique du circuit
   (1992 création, 2012 agrandissement et passage en compétition catégorie 1.1, 2023 reprise par Lucas PAINA)

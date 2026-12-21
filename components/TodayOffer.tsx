@@ -76,7 +76,7 @@ function highlightFor(d: CalendarDay): Highlight | null {
       slug: "tout-a-10",
       title: "Tout à 10 €",
       short: "La session, hors 250 RX 30 cv",
-      detail: "Quatre jours pour finir l'année : la session à 10 €, Baby Kart à 5 €, de 14 h à 18 h. Hors 250 RX 30 cv, sans réservation.",
+      detail: "Pendant les fêtes : la session à 10 €, Baby Kart à 5 €, de 14 h à 18 h. Hors 250 RX 30 cv, sans réservation.",
       tone: "bg-[#2e7cf6] text-white",
       cta: "Les dates de l'offre",
     };
