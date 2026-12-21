@@ -78,7 +78,25 @@ export function localBusinessJsonLd() {
         opens: "14:00",
         closes: "18:00",
         validFrom: "2026-11-02",
-        validThrough: "2026-12-31",
+        validThrough: "2026-12-20",
+      },
+      // Fêtes : fermé du 21 au 26/12, ouvert tous les jours du 27/12 au 3/01 (Chantal, 20/12).
+      {
+        "@type": "OpeningHoursSpecification",
+        opens: "00:00",
+        closes: "00:00",
+        validFrom: "2026-12-21",
+        validThrough: "2026-12-26",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+        ],
+        opens: "14:00",
+        closes: "18:00",
+        validFrom: "2026-12-27",
+        validThrough: "2027-01-03",
       },
       {
         "@type": "OpeningHoursSpecification",

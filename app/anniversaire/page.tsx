@@ -94,7 +94,7 @@ const DATA: FormuleData = {
     },
     {
       q: "C'est possible en hiver ?",
-      a: "Oui, sur réservation, toute l'année : en ce moment le circuit est ouvert le mercredi, le samedi et le dimanche de 14 h à 18 h ; en saison estivale, tous les jours de 10 h à minuit trente.",
+      a: "Oui, sur réservation : le circuit est fermé du 21 au 26 décembre, puis ouvert tous les jours du 27 décembre au 3 janvier de 14 h à 18 h ; en saison estivale, tous les jours de 10 h à minuit trente.",
     },
     {
       q: "Faut-il un équipement particulier ?",

@@ -344,9 +344,9 @@ export default function HomePage() {
                 <OpenBadge withDetail />
               </div>
               <p className="mt-4 text-base leading-relaxed text-chalk-60">
-                En ce moment, ouvert le mercredi, le samedi et le dimanche de 14 h à
-                18 h, et jusqu&rsquo;à minuit trente en été.
-                Fermeture annuelle en janvier et février.
+                Fermé du 21 au 26 décembre, puis ouvert tous les jours du 27 décembre au
+                3 janvier inclus, de 14 h à 18 h. Jusqu&rsquo;à minuit trente en été.
+                Fermeture annuelle du 4 janvier à fin février.
               </p>
             </div>
             <div data-reveal>

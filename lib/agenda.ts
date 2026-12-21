@@ -186,7 +186,7 @@ export const DEALS: Operation[] = [
   },
   {
     slug: "2-plus-1",
-    kicker: "Jeudis, vendredis & vacances",
+    kicker: "Pendant les fêtes",
     name: "2 tickets = 1 offert",
     nameLines: ["2 tickets", "= 1 offert"],
     accent: "race",
@@ -194,12 +194,12 @@ export const DEALS: Operation[] = [
     // Conditions calées sur le gabarit du mercredi : 2 paragraphes courts + 4 faits.
     details: [
       "Deux tickets achetés, le troisième offert : de quoi enchaîner les sessions et faire tomber le chrono, sans réservation.",
-      "Les jours d'ouverture des vacances de Noël, du 19 au 31 décembre.",
+      "Pendant les vacances de Noël, tous les jours du 27 au 31 décembre.",
     ],
     facts: [
       "Vacances de Noël",
-      "Du 19 au 31 décembre",
-      "Mercredi, samedi et dimanche",
+      "Du 27 au 31 décembre",
+      "Tous les jours, 14 h – 18 h",
       "Sans réservation",
     ],
     reservation: false,
@@ -299,7 +299,7 @@ export const AGENDA: AgendaItem[] = [
     op: "2-plus-1",
     label: "2 tickets = 1 offert",
     status: "confirme",
-    note: "Les jours d'ouverture des vacances de Noël, du 19 au 31 décembre",
+    note: "Tous les jours du 27 au 31 décembre",
   },
   { date: "2026-10-11", op: "course-enfant", label: "Course Enfants", status: "confirme" },
   // Reportée du 4 au 18 octobre (client, 15/09/2026) — donc pendant les
@@ -399,13 +399,14 @@ export function formatDate(iso: string) {
 /** Vacances scolaires Zone C (Montpellier) sur la période couverte. */
 const VACANCES: [string, string][] = [
   ["2026-10-17", "2026-11-01"],
-  ["2026-12-19", "2026-12-31"],
+  ["2026-12-19", "2027-01-03"],
 ];
 
 const FERIES: Record<string, string> = {
   "2026-11-01": "Toussaint",
   "2026-11-11": "Armistice 1918",
   "2026-12-25": "Noël",
+  "2027-01-01": "Jour de l'an",
 };
 
 /** Horaires du jour (lib/hours.ts : 14h – 19h, puis 14h – 18h dès le 2/11) et exceptions datées. */
@@ -472,7 +473,7 @@ export type CalendarMonth = {
 
 const inRange = (iso: string, [a, b]: [string, string]) => iso >= a && iso <= b;
 
-/** Grille septembre → décembre 2026, dérivée des règles ci-dessus. */
+/** Grille septembre 2026 → janvier 2027 (ouvert jusqu'au 3/01), dérivée des règles ci-dessus. */
 export function buildCalendar(): CalendarMonth[] {
   const events = new Map(
     AGENDA.filter((a) => !a.endDate).map((a) => [
@@ -490,8 +491,8 @@ export function buildCalendar(): CalendarMonth[] {
     (a) => [a.date, a.endDate!] as [string, string]
   );
 
-  return [9, 10, 11, 12].map((month) => {
-    const year = 2026;
+  return [9, 10, 11, 12, 1].map((month) => {
+    const year = month === 1 ? 2027 : 2026;
     const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
     const days: CalendarDay[] = [];
     for (let day = 1; day <= count; day++) {

@@ -18,6 +18,9 @@ export type OpenStatus = {
  *  - régime d'hiver (dès le 2/11/2026) : mercredi, samedi et dimanche,
  *    14 h – 18 h (Chantal, vu avec Lucas, groupe WhatsApp du 05/11, annule
  *    le « mercredi → dimanche, 13 h – 18 h » du 27/10).
+ *  - fêtes 2026 (Chantal, groupe WhatsApp du 20/12) : fermé du 21 au 26/12,
+ *    ouvert tous les jours du 27/12 au 3/01 inclus, 14 h – 18 h ; la fermeture
+ *    annuelle commence donc le 4/01/2027.
  */
 const SUMMER_DETAIL = "En saison : tous les jours, 10 h – minuit trente, non-stop.";
 
@@ -29,7 +32,20 @@ const EXCEPTIONS: Record<string, { opens: number; closes: number; label: string 
  * Fermetures exceptionnelles (météo, etc.) : badge, bandeau de l'accueil et calendrier.
  * Forme d'une entrée : "2026-11-04": { titre, detail, en: { label, detail } } (dernier usage : pluie du 4/11).
  */
-const FERMETURES: Record<string, { titre: string; detail: string; en: { label: string; detail: string } }> = {};
+const FERMETURES: Record<string, { titre: string; detail: string; en: { label: string; detail: string } }> = Object.fromEntries(
+  // Semaine de Noël 2026
+  ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"].map((iso) => [
+    iso,
+    {
+      titre: "Fermé cette semaine",
+      detail: "Réouverture dimanche 27 décembre, puis tous les jours jusqu'au 3 janvier inclus, 14 h – 18 h.",
+      en: {
+        label: "Closed this week",
+        detail: "Reopening Sunday 27 December, then every day until 3 January included, 2 pm – 6 pm.",
+      },
+    },
+  ]),
+);
 
 export function fermetureDu(iso: string) {
   return FERMETURES[iso];
@@ -37,8 +53,14 @@ export function fermetureDu(iso: string) {
 
 const OFFSEASON_DETAIL = "Hors saison : tous les jours, 14 h – 19 h.";
 
-/** Régime d'hiver, du 2/11 au 31/12/2026 (vacances de Noël comprises, faute d'autre consigne). */
-const HIVER: [string, string] = ["2026-11-02", "2026-12-31"];
+/** Régime d'hiver, du 2/11/2026 au 3/01/2027 (fêtes comprises, voir FETES). */
+const HIVER: [string, string] = ["2026-11-02", "2027-01-03"];
+/** Fêtes : ouvert tous les jours, 14 h – 18 h. */
+const FETES: [string, string] = ["2026-12-27", "2027-01-03"];
+const FETES_DETAIL = "Tous les jours jusqu'au 3 janvier inclus, 14 h – 18 h.";
+const FETES_DETAIL_EN = "Every day until 3 January included, 2 pm – 6 pm.";
+/** Fermeture annuelle de l'hiver 2027 (bornes ISO, réouverture le 1er mars). */
+const FERMETURE_ANNUELLE: [string, string] = ["2027-01-04", "2027-02-28"];
 const HIVER_DETAIL = "Mercredi, samedi et dimanche, 14 h – 18 h.";
 
 /** Horaires d'ouverture ordinaires d'un jour (hors exceptions datées), heures pleines. */
@@ -56,6 +78,8 @@ const FERME_DETAIL = "En octobre hors vacances : fermé le lundi et le mardi, ou
 
 /** Lundi ou mardi fermé (iso AAAA-MM-JJ, jour JS 0 = dimanche). */
 export function isFermetureHebdo(iso: string, jsDay: number): boolean {
+  if (iso >= FERMETURE_ANNUELLE[0] && iso <= FERMETURE_ANNUELLE[1]) return true;
+  if (iso >= FETES[0] && iso <= FETES[1]) return false;
   if (iso >= HIVER[0] && iso <= HIVER[1]) return ![0, 3, 6].includes(jsDay);
   if (jsDay !== 1 && jsDay !== 2) return false;
   return iso >= FERME_LUNDI_MARDI[0] && iso <= FERME_LUNDI_MARDI[1];
@@ -84,7 +108,10 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
     };
   }
 
-  if (month === 0 || month === 1) {
+  const iso = `${now.getFullYear()}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const fetes = iso >= FETES[0] && iso <= FETES[1];
+
+  if ((month === 0 || month === 1) && !fetes) {
     return {
       open: false,
       season: "winter",
@@ -93,7 +120,6 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
     };
   }
 
-  const iso = `${now.getFullYear()}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   const fermeture = fermetureDu(iso);
   if (fermeture) {
     return { open: false, season: "offseason", label: fermeture.titre, detail: fermeture.detail, en: fermeture.en };
@@ -107,6 +133,29 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
       season: "offseason",
       label: open ? "Ouvert actuellement" : `Ouvre à ${exc.opens} h`,
       detail: `${exc.label} : ouvert de ${exc.opens} h à ${exc.closes === 24 ? "minuit" : `${exc.closes} h`}.`,
+    };
+  }
+
+  // Fêtes : tous les jours ; le dernier soir (3/01), la fermeture annuelle prend la suite.
+  if (fetes) {
+    const { opens, closes } = horairesDu(iso);
+    const open = h >= opens && h < closes;
+    const dernierSoir = iso === FETES[1] && h >= closes;
+    return {
+      open,
+      season: "offseason",
+      label: open
+        ? "Ouvert actuellement"
+        : h < opens
+          ? `Ouvre à ${opens} h`
+          : dernierSoir
+            ? "Fermeture annuelle"
+            : `Fermé · ouvre demain ${opens} h`,
+      detail: dernierSoir ? "Réouverture le 1er mars." : FETES_DETAIL,
+      en: {
+        label: open ? "Open now" : h < opens ? "Opens at 2 pm" : dernierSoir ? "Closed for winter" : "Closed now",
+        detail: dernierSoir ? "Reopening on 1 March." : FETES_DETAIL_EN,
+      },
     };
   }
 
