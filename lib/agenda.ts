@@ -188,8 +188,8 @@ export const DEALS: Operation[] = [
     // Fin d'année (Roman et Lucas, 21/12) : remplace le 2 tickets = 1 offert des vacances de Noël.
     slug: "tout-a-10",
     kicker: "Pendant les fêtes",
-    name: "Tout à 10 €",
-    nameLines: ["Tout", "à 10 €"],
+    name: "Les jours fous à 10 €",
+    nameLines: ["Les jours", "fous à 10 €"],
     accent: "race",
     summary: "Six jours pendant les fêtes : la session à 10 €, hors 250 RX 30 cv.",
     details: [
@@ -206,7 +206,7 @@ export const DEALS: Operation[] = [
     ],
     price: "10 €",
     priceValue: 10,
-    priceNote: "la session, du 27 au 30/12 et les 2 et 3/01",
+    priceNote: "la session, jusqu'au 3 janvier",
     reservation: false,
   },
   {

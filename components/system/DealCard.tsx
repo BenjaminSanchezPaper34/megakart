@@ -28,11 +28,12 @@ export default function DealCard({ deal, expandable = false }: { deal: Operation
     >
       <span className={`rounded-full px-3 py-1 text-sm font-bold ${skin.label}`}>{deal.kicker}</span>
       <h3 className="display mt-4 text-4xl leading-none md:text-[2.75rem]">
-        {/* Mobile : coupe fixe (« Mercredi / à volonté ») ; ordinateur : sur une ligne. */}
+        {/* Mobile : coupe fixe (« Mercredi / à volonté ») ; tablette : sur une ligne ;
+            4 cartes de front (xl) : coupe fixe aussi, pour des cartes de même hauteur. */}
         {deal.nameLines
           ? deal.nameLines.map((line, i) => (
-              <span key={line} className="block md:inline">
-                {i > 0 && <span className="hidden md:inline"> </span>}
+              <span key={line} className="block md:inline xl:block">
+                {i > 0 && <span className="hidden md:inline xl:hidden"> </span>}
                 {line}
               </span>
             ))
