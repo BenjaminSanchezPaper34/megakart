@@ -121,6 +121,17 @@ export const CAMPAGNES: PopupCampagne[] = [
     dates: ["2026-12-19"],
     key: "megakart-popup-12-heures-2026",
   },
+  {
+    // Offre des fêtes (Benjamin, 24/12) : affichée jusqu'au dernier jour, le 3/01 inclus.
+    op: "tout-a-10",
+    href: "/agenda#tout-a-10",
+    cta: "Voir l'offre",
+    alt: "6 jours fous chez MegaKart : tout à 10 €, du 27 au 30 décembre et les 2 et 3 janvier, de 14 h à 18 h, sans réservation. Hors 250 RX 30 cv, Baby Kart à 5 €.",
+    wide: "/images/popup/tout-a-10-fetes-2026.jpg",
+    tall: "/images/popup/tout-a-10-fetes-2026.jpg",
+    formats: { wide: { width: 1500, height: 2000 }, tall: { width: 1500, height: 2000 } },
+    key: "megakart-popup-tout-a-10-fetes-2026",
+  },
 ];
 
 /**
@@ -146,8 +157,8 @@ export function campagnesDuJour(today: string): (PopupCampagne & { until: string
   const liste: (PopupCampagne & { until: string })[] = [];
   for (const c of CAMPAGNES) {
     const prochaine = AGENDA.filter(
-      (a) => a.op === c.op && a.status === "confirme" && !a.endDate && a.date >= today && a.places !== 0 && (!c.dates || c.dates.includes(a.date))
-    ).map((a) => a.date).sort()[0];
+      (a) => a.op === c.op && a.status === "confirme" && (a.endDate ?? a.date) >= today && a.places !== 0 && (!c.dates || c.dates.includes(a.date))
+    ).map((a) => a.endDate ?? a.date).sort()[0]; // une offre sur plusieurs jours reste jusqu'à sa fin
     if (prochaine) liste.push({ ...c, until: prochaine });
   }
   return liste.sort((a, b) => a.until.localeCompare(b.until));
