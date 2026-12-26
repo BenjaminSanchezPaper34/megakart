@@ -39,11 +39,11 @@ function daysUntil(iso: string, today: string) {
   return Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y2, m2 - 1, d2)) / 86_400_000);
 }
 
-/** Courses passées gardées en fin de rangée, grisées et sans lien (Benjamin, 14/12), sauf vers
- *  leur galerie photo quand elle existe (`galerie` dans l'agenda, 26/12) : la bande ne
- *  reste pas vide quand il ne reste qu'une date à venir. Les plus récentes d'abord. */
-const PASSEES_MAX = 3;
-
+/**
+ * Courses passées : toutes gardées en fin de rangée, grisées, les plus récentes d'abord
+ * (Benjamin, 14/12 puis 26/12). Sans lien, sauf vers leur galerie photo quand elle existe
+ * (`galerie` dans l'agenda). Les soirées sans course (Halloween) n'y reviennent pas.
+ */
 function Carte({ item, today, first, passee = false }: { item: AgendaItem; today: string | null; first: boolean; passee?: boolean }) {
   const op = item.op ? getOperation(item.op) : undefined;
   const soiree = !op && item.label ? SOIREES[item.label] : undefined;
@@ -178,11 +178,9 @@ export default function UpcomingRaces() {
   }, []);
 
   const items = (today ? ITEMS.filter((a) => a.date >= today) : ITEMS).sort((a, b) => a.date.localeCompare(b.date));
-  // Les dernières courses passées, grisées en fin de rangée (seulement une fois la date connue).
+  // Seulement une fois la date connue.
   const passees = today
-    ? ITEMS.filter((a) => a.date < today)
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, PASSEES_MAX)
+    ? ITEMS.filter((a) => a.op && a.date < today).sort((a, b) => b.date.localeCompare(a.date))
     : [];
   if (items.length === 0 && passees.length === 0) return null;
 
