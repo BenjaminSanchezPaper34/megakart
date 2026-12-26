@@ -20,6 +20,12 @@ const DIR = join(process.cwd(), "content", "galeries");
 
 /** Présentation côté MegaKart : adresse courte, étiquette, accroche. */
 const META: Record<string, { path: string; kicker: string; title: string; text: string }> = {
+  "megakart-12-heures": {
+    path: "12-heures-decembre-2026",
+    kicker: "Les 12 Heures",
+    title: "Du plein jour aux projecteurs",
+    text: "L'endurance par équipes du 19 décembre avec l'écurie Vortex : la grille de départ, les relais et le podium de nuit.",
+  },
   "megakart-100-tours-decembre": {
     path: "100-tours-decembre-2026",
     kicker: "Les 100 Tours",
