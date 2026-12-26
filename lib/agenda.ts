@@ -313,10 +313,10 @@ export const AGENDA: AgendaItem[] = [
     label: "Tout à 10 €",
     status: "confirme",
   },
-  { date: "2026-10-11", op: "course-enfant", label: "Course Enfants", status: "confirme" },
+  { date: "2026-10-11", op: "course-enfant", label: "Course Enfants", status: "confirme", galerie: "/galerie/course-enfants-octobre-2026" },
   // Reportée du 4 au 18 octobre (client, 15/09/2026) — donc pendant les
   // vacances de la Toussaint : ce jour-là le Pack Découverte ne court pas.
-  { date: "2026-10-18", op: "100-tours", label: "Les 100 Tours", status: "confirme", places: 0 }, // Emma, 14/10 : complet
+  { date: "2026-10-18", op: "100-tours", label: "Les 100 Tours", status: "confirme", places: 0, galerie: "/galerie/100-tours-octobre-2026" }, // Emma, 14/10 : complet
   {
     date: "2026-10-31",
     label: "Nocturne Halloween",
@@ -342,6 +342,7 @@ export const AGENDA: AgendaItem[] = [
     heure: "10:15", // équipe, 20/11 : le matin, rendez-vous 10h, départ 10h15
     // Affiche datée livrée par Benjamin le 18/11.
     affiche: { src: "/images/popup/100-tours-2026-12-06.jpg", width: 1500, height: 2000 },
+    galerie: "/galerie/100-tours-decembre-2026",
   },
   {
     date: "2026-12-13",
