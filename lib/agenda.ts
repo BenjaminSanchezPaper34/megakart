@@ -294,6 +294,8 @@ export type AgendaItem = {
   heure?: string;
   /** Affiche propre à cette date (visuel daté) ; sinon celle de l'opération. */
   affiche?: { src: string; width: number; height: number };
+  /** Page des photos, une fois la course passée : sa carte grisée y renvoie. */
+  galerie?: string;
 };
 
 /** Les temps forts datés, ordre chronologique. */
@@ -348,7 +350,7 @@ export const AGENDA: AgendaItem[] = [
     status: "confirme",
     affiche: { src: "/images/popup/journee-enfants-2026-12-13-v2.jpg", width: 1500, height: 2000 },
   },
-  { date: "2026-12-19", op: "12-heures", label: "Les 12 Heures", status: "confirme", heure: "12:00" },
+  { date: "2026-12-19", op: "12-heures", label: "Les 12 Heures", status: "confirme", heure: "12:00", galerie: "/galerie/12-heures-decembre-2026" },
 ];
 
 /**

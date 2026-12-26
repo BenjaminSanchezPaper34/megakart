@@ -39,7 +39,8 @@ function daysUntil(iso: string, today: string) {
   return Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y2, m2 - 1, d2)) / 86_400_000);
 }
 
-/** Courses passées gardées en fin de rangée, grisées et sans lien (Benjamin, 14/12) : la bande ne
+/** Courses passées gardées en fin de rangée, grisées et sans lien (Benjamin, 14/12), sauf vers
+ *  leur galerie photo quand elle existe (`galerie` dans l'agenda, 26/12) : la bande ne
  *  reste pas vide quand il ne reste qu'une date à venir. Les plus récentes d'abord. */
 const PASSEES_MAX = 3;
 
@@ -70,13 +71,22 @@ function Carte({ item, today, first, passee = false }: { item: AgendaItem; today
         ? "Le circuit MegaKart éclairé à la nuit tombée"
         : "Kart en piste sur le circuit MegaKart";
 
+  // Course passée avec photos : tout est grisé sauf le bouton, qui doit rester bien visible.
+  const galerie = passee ? item.galerie : undefined;
+  const gris = "opacity-55 grayscale";
+  const grisePartiel = galerie ? gris : "";
+
   return (
     <div className="relative flex snap-start">
       <article
-        className={`race-event-card flex w-full flex-col overflow-hidden border border-chalk/15 bg-asphalt ${passee ? "opacity-55 grayscale" : ""}`}
+        className={`race-event-card flex w-full flex-col overflow-hidden border border-chalk/15 bg-asphalt ${passee && !galerie ? gris : ""}`}
         aria-label={passee ? `${item.label} : course terminée` : undefined}
       >
-        {passee ? (
+        {galerie ? (
+          <Link href={galerie} aria-label={`${item.label} : voir les photos`} className={`relative block aspect-[4/5] w-full shrink-0 bg-asphalt-3 ${gris}`}>
+            <Image src={poster?.src ?? photo} alt={alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw" className="object-cover" />
+          </Link>
+        ) : passee ? (
           // Course terminée : même carte, sans aucun lien.
           <div className="relative block aspect-[4/5] w-full shrink-0 bg-asphalt-3">
             <Image src={poster?.src ?? photo} alt={alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw" className="object-cover" />
@@ -88,7 +98,7 @@ function Carte({ item, today, first, passee = false }: { item: AgendaItem; today
         )}
 
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-          <div className="flex items-stretch gap-3">
+          <div className={`flex items-stretch gap-3 ${grisePartiel}`}>
             <time dateTime={item.date} className="shrink-0 border-r border-chalk/25 pr-3 text-flag">
               <span className="display block whitespace-nowrap text-2xl leading-tight">
                 {date.day} {date.month}
@@ -113,7 +123,7 @@ function Carte({ item, today, first, passee = false }: { item: AgendaItem; today
 
           {/* L'essentiel : ce qu'il faut savoir pour s'inscrire, sans ouvrir une autre page. */}
           {lignes.length > 0 && (
-            <ul className="mt-4 grid gap-2 border-t border-chalk/15 pt-4">
+            <ul className={`mt-4 grid gap-2 border-t border-chalk/15 pt-4 ${grisePartiel}`}>
               {lignes.map((line) => (
                 <li key={line} className="flex items-start gap-2.5 text-sm leading-snug text-chalk">
                   <span aria-hidden="true" className="w-6 shrink-0 text-center text-xl leading-none">
@@ -125,7 +135,7 @@ function Carte({ item, today, first, passee = false }: { item: AgendaItem; today
             </ul>
           )}
 
-          <div className="mt-4 border-t border-chalk/15 pt-4">
+          <div className={`mt-4 border-t border-chalk/15 pt-4 ${grisePartiel}`}>
             <p className="display text-2xl leading-none text-chalk">{op?.price ?? soiree?.pied ?? "Tarif à venir"}</p>
             {op?.priceNote && <p className="mt-1 text-sm leading-snug text-chalk-60">{op.priceNote}</p>}
             {item.badge && !complet && !passee && (
@@ -136,7 +146,11 @@ function Carte({ item, today, first, passee = false }: { item: AgendaItem; today
           </div>
 
           <div className="mt-auto pt-5">
-            {passee ? (
+            {galerie ? (
+              <Link href={galerie} data-track="galerie-course-passee" className="btn btn-race w-full justify-center">
+                Voir les photos
+              </Link>
+            ) : passee ? (
               <span className="btn btn-ghost w-full cursor-default justify-center">Terminé</span>
             ) : soiree ? (
               <Link href="/agenda" className="btn btn-ghost w-full justify-center">
